@@ -2,7 +2,7 @@
 
 Trang ôn tập môn Nhập môn vật lý bán dẫn và linh kiện: 10 chương từ cấu trúc tinh thể tới chuyển tiếp pn, điốt, Schottky và HEMT. Mỗi chương có hình minh họa, công thức, mô phỏng kéo thanh trượt, bài giải và trắc nghiệm.
 
-**Xem trang: https://chocolat-e.github.io/hoc-ban-dan/**
+**Xem trang: https://chocolat-e.github.io/semiconductor-uet/**
 
 Bảng công thức chia hai mức "Phải nhớ" và "Nhớ thêm", có nút che để tự kiểm tra.
 
