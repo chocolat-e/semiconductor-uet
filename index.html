@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học bán dẫn — khóa học tương tác</title>
+<meta name="claude:search" content="Khóa học tương tác 10 chương về vật lý bán dẫn và linh kiện, trình bày như một trang tài liệu học trực tuyến với mục lục bên trái. Mỗi chương có hình minh họa, công thức, mô phỏng thanh trượt, bài giải và trắc nghiệm: từ tinh thể, cơ học lượng tử, dải năng lượng tới chuyển tiếp pn, điốt, Schottky, tiếp xúc Ohm và dị thể. Bảng công thức chia hai mức phải nhớ và nhớ thêm, có chế độ che để tự kiểm tra. Giao diện trắng đen kiểu giáo trình.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" id="menuBtn" aria-label="Mở mục lục"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Mục lục</button>
+  <a class="brand" href="#home" aria-label="Trang chủ khóa học">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="26" height="26" rx="7"/><path d="M8 12h16" stroke-width="2.4"/><path d="M8 21h16" stroke-width="2.4"/><path d="M8 16.5h16" stroke-dasharray="2.5 2.5" stroke-width="1.6"/><circle cx="13" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="24.2" r="1.6"/></svg>
+    <span>Học Bán Dẫn</span>
+  </a>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="text" placeholder="Tìm bài, công thức… (Hall, nᵢ, Fermi)" autocomplete="off" aria-label="Tìm kiếm">
+    <div class="results" id="qres" role="listbox"></div>
+  </div>
+  <nav class="nav">
+    <a href="#home" class="hm" data-nav="home">Khóa học</a>
+    <a href="#cong-thuc" data-nav="cong-thuc">Công thức</a>
+    <a href="#hang-so" data-nav="hang-so">Hằng số</a>
+  </nav>
+</header>
+
+<div class="wrap">
+<nav class="side" id="side" aria-label="Mục lục khóa học"></nav>
+<main id="main">
+
+<!-- ============================== HOME ============================== -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <div>
+      <div class="meta" style="margin-bottom:10px"><span class="chip">UET.ENP2209 · Vật lý bán dẫn & linh kiện</span></div>
+      <h1>Bán dẫn, bằng ký hiệu và mô phỏng</h1>
+      <p class="lede">10 chương · từ tinh thể đến điốt, Schottky và HEMT · hình vẽ, công thức, rồi kéo thanh trượt để thử.</p>
+      <div><div class="progress"><i id="progBar"></i></div><small class="vi" id="progTxt">Chưa hoàn thành chương nào</small></div>
+      <div class="acts">
+        <a class="btn pri" href="#ch1" id="startBtn">Bắt đầu: Chương 1</a>
+        <a class="btn" href="#cong-thuc">Bảng công thức</a>
+      </div>
+    </div>
+    <canvas class="art" id="heroCv" role="img" aria-label="Mô phỏng giản đồ dải năng lượng: electron chuyển động trong dải dẫn, lỗ trống trong dải hóa trị, photon sinh cặp electron–lỗ trống và tái hợp"></canvas>
+  </div>
+  <h2 style="margin-top:6px">Lộ trình</h2>
+  <div class="cards" id="homeCards"></div>
+  <h2>Cách học</h2>
+  <div class="route"><span>Ký hiệu</span><i>→</i><span>Hình</span><i>→</i><span>Công thức</span><i>→</i><span>Demo</span><i>→</i><span>Ví dụ</span><i>→</i><span>Trắc nghiệm</span><i>→</i><span>Ôn bảng công thức</span></div>
+  <p class="vi" style="font-size:14.5px">Nguồn: slide Buổi 1–4, 6, 7, 9–13 (UET.ENP2209) và D. A. Neamen, <i>Semiconductor Physics and Devices</i>, 4th ed.</p>
+</section>
+
+<!-- ============================== CH1 ============================== -->
+<section class="page" id="p-ch1" data-ch="ch1">
+  <div class="crumb">Chương 1 · Buổi 1 · Neamen Ch.1</div>
+  <h1>Cấu trúc tinh thể chất rắn</h1>
+  <p class="lede">Nguyên tử xếp thế nào → đếm được bao nhiêu nguyên tử, trên mặt nào.</p>
+  <div class="syms">
+    <div><span class="s">\(a\)</span><small>hằng số mạng · Å</small></div>
+    <div><span class="s">\(N\)</span><small>mật độ khối · cm⁻³</small></div>
+    <div><span class="s">\(N_s\)</span><small>mật độ mặt · cm⁻²</small></div>
+    <div><span class="s">\((hkl)\)</span><small>một mặt</small></div>
+    <div><span class="s">\([hkl]\)</span><small>một phương</small></div>
+    <div><span class="s">\(d_{hkl}\)</span><small>khoảng cách mặt</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(N=\dfrac{n_{\text{ô}}}{a^{3}}\)</span><small>SC 1 · BCC 2 · FCC 4 · KC 8</small></div>
+    <div><span>\((p,q,s)\to(\tfrac1p,\tfrac1q,\tfrac1s)\to(hkl)\)</span><small>chỉ số Miller</small></div>
+    <div><span>\(N_{\text{Si}}=8/(5.43\,\text{Å})^{3}=5\times10^{22}\ \text{cm}^{-3}\)</span><small>kim cương</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Mạng tinh thể</dt><dd>tập hợp điểm lặp lại tuần hoàn trong không gian; mỗi điểm đại diện một nhóm nguyên tử.</dd></div><div><dt>Ô cơ sở</dt><dd>khối nhỏ đem xếp chồng lặp lại thì ra cả tinh thể; ô nguyên thủy là ô cơ sở nhỏ nhất.</dd></div><div><dt>Chỉ số Miller</dt><dd>“tên” của một họ mặt song song, lấy từ nghịch đảo các giao điểm với trục.</dd></div><div><dt>Pha tạp</dt><dd>cố ý thay một phần rất nhỏ nguyên tử mạng bằng nguyên tử khác để điều khiển số hạt tải.</dd></div></dl>
+
+  <h2>Phân loại</h2>
+  <table class="stack">
+    <thead><tr><th>Chất rắn</th><th>Trật tự</th><th>Dùng cho linh kiện</th></tr></thead>
+    <tbody>
+      <tr><td>Vô định hình</td><td>vài Å</td><td>—</td></tr>
+      <tr><td>Đa tinh thể</td><td>trong từng hạt, biên hạt ngăn cách</td><td>hạn chế</td></tr>
+      <tr><td>Đơn tinh thể</td><td>toàn khối, tuần hoàn</td><td>✓</td></tr>
+    </tbody>
+  </table>
+  <figure data-fig="solids"></figure>
+  <div class="flow"><span>Đơn chất: Si, Ge (IV)</span><span>Hợp chất III–V: GaAs, InP</span><span>II–VI: ZnS, CdS</span></div>
+
+  <h2>Mạng & ô cơ sở</h2>
+  $$\vec r=p\,\vec a+q\,\vec b+s\,\vec c\qquad p,q,s\in\mathbb Z$$
+  <ul>
+    <li><span class="term">Ô cơ sở</span> (unit cell): tịnh tiến → cả tinh thể.</li>
+    <li><span class="term">Ô nguyên thủy</span> (primitive cell): ô cơ sở nhỏ nhất.</li>
+  </ul>
+
+  <h2>SC · BCC · FCC</h2>
+  <div class="flow"><span>góc ×⅛</span><span>cạnh ×¼</span><span>mặt ×½</span><span>trong ×1</span></div>
+  <div class="eq must"><p class="cap"><span>Mật độ nguyên tử khối</span></p>$$N=\frac{n_{\text{ô}}}{a^{3}}$$</div>
+  <table class="stack">
+    <thead><tr><th></th><th>n<sub>ô</sub></th><th>Lân cận gần nhất</th><th>Số lân cận</th><th>Lấp đầy</th></tr></thead>
+    <tbody>
+      <tr><td>SC</td><td>8·⅛ = 1</td><td>\(a\)</td><td>6</td><td>0.52</td></tr>
+      <tr><td>BCC</td><td>8·⅛ + 1 = 2</td><td>\(\tfrac{\sqrt3}{2}a\)</td><td>8</td><td>0.68</td></tr>
+      <tr><td>FCC</td><td>8·⅛ + 6·½ = 4</td><td>\(\tfrac{\sqrt2}{2}a\)</td><td>12</td><td>0.74</td></tr>
+      <tr><td>Kim cương</td><td>4 + 4 = 8</td><td>\(\tfrac{\sqrt3}{4}a\)</td><td>4</td><td>0.34</td></tr>
+    </tbody>
+  </table>
+  <details class="ex"><summary>Ví dụ 1.1 <span>BCC, a = 5 Å</span></summary><div class="body">
+    $$N=\frac{2}{(5\times10^{-8})^{3}}=\boxed{1.6\times10^{22}\ \text{cm}^{-3}}$$
+  </div></details>
+
+  <div class="demo" id="d-cell"><header><span class="ic"></span><b>Ô cơ sở 3D & mặt Miller</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Kéo để xoay · nhạt = góc · cam = tâm mặt · tím = tâm khối · xanh = bên trong · viền đậm = nằm trên mặt (hkl).</p>
+    <div class="two">
+      <canvas class="cell" id="cellCv" aria-label="Mô hình ô cơ sở có thể xoay"></canvas>
+      <div>
+        <div class="seg" id="cellType"><button data-v="sc" class="on">SC</button><button data-v="bcc">BCC</button><button data-v="fcc">FCC</button><button data-v="dia">Kim cương</button></div>
+        <div class="ctrls" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="ctrl" style="grid-column:span 4"><label for="cellA">a (Å)</label><input type="number" id="cellA" value="5.43" min="1" max="20" step="0.01"></div>
+          <div class="ctrl"><label for="mh">h</label><input type="number" id="mh" value="1" min="-4" max="4" step="1"></div>
+          <div class="ctrl"><label for="mk">k</label><input type="number" id="mk" value="1" min="-4" max="4" step="1"></div>
+          <div class="ctrl"><label for="ml">l</label><input type="number" id="ml" value="0" min="-4" max="4" step="1"></div>
+          <div class="ctrl"><label for="mshow">Mặt</label><input type="checkbox" id="mshow" checked style="width:22px;height:22px;margin-top:9px"></div>
+        </div>
+        <div class="out" id="cellOut"></div>
+      </div>
+    </div>
+    <div class="msg" id="cellMsg"></div>
+  </div></div>
+
+  <h2>Chỉ số Miller</h2>
+  <div class="flow"><span>giao điểm \((p,q,s)\)</span><i>→</i><span>nghịch đảo</span><i>→</i><span>× BSCNN</span><i>→</i><span>\((hkl)\)</span></div>
+  <div class="eq must"><p class="cap"><span>Quy tắc</span></p>$$(p,q,s)\ \to\ \Big(\tfrac1p,\tfrac1q,\tfrac1s\Big)\ \xrightarrow{\ \times\,\text{BSCNN}\ }\ (hkl)\qquad \infty\to0,\quad -1\to\bar1$$</div>
+  <figure data-fig="miller"></figure>
+  <table class="stack">
+    <thead><tr><th>Ký hiệu</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td>\((hkl)\)</td><td>một mặt (và mọi mặt song song)</td></tr>
+      <tr><td>\(\{hkl\}\)</td><td>họ mặt tương đương: {100} = (100), (010), (001)…</td></tr>
+      <tr><td>\([hkl]\)</td><td>một phương</td></tr>
+      <tr><td>\(\langle hkl\rangle\)</td><td>họ phương tương đương</td></tr>
+    </tbody>
+  </table>
+  $$\text{Lập phương: }[hkl]\perp(hkl)$$
+  <div class="eq must"><p class="cap"><span>Mật độ nguyên tử mặt</span></p>$$N_s=\frac{\text{số nguyên tử trên mặt}}{\text{diện tích mặt}}$$</div>
+  <div class="eq extra"><p class="cap"><span>Khoảng cách giữa các mặt (lập phương)</span></p>$$d_{hkl}=\frac{a}{\sqrt{h^{2}+k^{2}+l^{2}}}$$</div>
+  <details class="ex"><summary>Ví dụ 1.2 <span>giao điểm 3a, 1a, 2a</span></summary><div class="body">
+    $$(3,1,2)\to\big(\tfrac13,1,\tfrac12\big)\xrightarrow{\times6}\boxed{(263)}$$
+  </div></details>
+  <details class="ex"><summary>Ví dụ 1.3 <span>BCC (110), a = 5 Å</span></summary><div class="body">
+    <p>Mặt \(a\times a\sqrt2\): 4 góc × ¼ + 1 tâm = 2 nguyên tử.</p>
+    $$N_s=\frac{2}{a^{2}\sqrt2}=\boxed{5.66\times10^{14}\ \text{cm}^{-2}}$$
+  </div></details>
+
+  <h2>Cấu trúc kim cương</h2>
+  <div class="grid3">
+    <div><b>Kim cương — Si, Ge</b>2 FCC lệch \((\tfrac a4,\tfrac a4,\tfrac a4)\) · 8 nguyên tử/ô · 4 lân cận (tứ diện)</div>
+    <div><b>Zincblende — GaAs</b>như kim cương, 2 loại nguyên tử: Ga ↔ 4 As</div>
+    <div><b>Si</b>\(a=5.43\) Å · \(r=\tfrac{\sqrt3}{4}a=2.35\) Å</div>
+  </div>
+  $$N_{\text{Si}}=\frac{8}{(5.43\times10^{-8})^{3}}=5.0\times10^{22}\ \text{cm}^{-3}$$
+
+  <h2>Liên kết nguyên tử</h2>
+  <table class="stack">
+    <thead><tr><th>Liên kết</th><th>Cơ chế</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td>Ion</td><td>\(\text{I}^{+}\leftrightarrow\text{VII}^{-}\), hút Coulomb</td><td>NaCl</td></tr>
+      <tr><td>Cộng hóa trị</td><td>dùng chung e⁻ → lớp ngoài đủ 8</td><td>H₂, Si</td></tr>
+      <tr><td>Kim loại</td><td>ion + “biển” e⁻ tự do</td><td>Na, Cu</td></tr>
+      <tr><td>Van der Waals</td><td>lưỡng cực ↔ lưỡng cực (yếu nhất)</td><td>HF</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Khuyết tật & tạp chất</h2>
+  <figure data-fig="defects"></figure>
+  <div class="grid3">
+    <div><b>Dao động mạng</b>nhiệt → nguyên tử rung quanh nút</div>
+    <div><b>Điểm</b>vacancy · interstitial · Frenkel = cặp</div>
+    <div><b>Đường</b>dislocation (lệch mạng)</div>
+    <div><b>Tạp chất</b>thay thế · xen kẽ</div>
+    <div><b>Pha tạp</b>khuếch tán (T cao) · cấy ion + ủ</div>
+  </div>
+
+  <h2>Nuôi tinh thể</h2>
+  <figure data-fig="cz"></figure>
+  <div class="flow"><span>Czochralski: mầm → kéo + quay → thỏi → wafer</span><span>Tinh chế vùng: vùng lỏng quét tạp về một đầu</span></div>
+  <div class="flow"><span>Epitaxy (homo / hetero)</span><i>:</i><span>CVD</span><span>LPE</span><span>MBE (chân không, pha tạp chính xác)</span></div>
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao linh kiện cần đơn tinh thể?</summary><div class="body"><p>Biên hạt và khuyết tật tán xạ hạt tải và tạo bẫy tái hợp, làm giảm μ và thời gian sống; đơn tinh thể cho tính chất đồng đều, lặp lại được.</p></div></details><details class="ex"><summary>Vì sao Si có 4 lân cận gần nhất?</summary><div class="body"><p>Si có 4 electron hóa trị, tạo 4 liên kết cộng hóa trị hướng theo tứ diện — đó chính là cấu trúc kim cương.</p></div></details></div>
+  <div class="quiz" data-q="ch1"></div>
+  <div class="endbox" data-end="ch1"></div>
+</section>
+
+<!-- ============================== CH2 ============================== -->
+<section class="page" id="p-ch2" data-ch="ch2">
+  <div class="crumb">Chương 2 · Buổi 2–3 · Neamen Ch.2</div>
+  <h1>Nhập môn cơ học lượng tử</h1>
+  <p class="lede">Electron là sóng xác suất \(\psi\) → năng lượng bị lượng tử hóa, có thể xuyên rào.</p>
+  <div class="syms">
+    <div><span class="s">\(h,\ \hbar\)</span><small>Planck · J·s</small></div>
+    <div><span class="s">\(\nu,\ \lambda\)</span><small>tần số, bước sóng</small></div>
+    <div><span class="s">\(p=\hbar k\)</span><small>động lượng</small></div>
+    <div><span class="s">\(\psi(x)\)</span><small>hàm sóng</small></div>
+    <div><span class="s">\(|\psi|^{2}\)</span><small>mật độ xác suất</small></div>
+    <div><span class="s">\(V(x)\)</span><small>thế năng</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(E=h\nu,\quad \lambda=h/p,\quad \Delta p\,\Delta x\ge\hbar\)</span><small>3 nguyên lý</small></div>
+    <div><span>\(\psi''+\tfrac{2m}{\hbar^{2}}(E-V)\psi=0\)</span><small>Schrödinger</small></div>
+    <div><span>\(E_n=\tfrac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}},\quad T\sim e^{-2k_2a}\)</span><small>giếng · xuyên hầm</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Lượng tử</dt><dd>năng lượng chỉ được trao đổi theo từng gói \(h\nu\), không liên tục.</dd></div><div><dt>Hàm sóng ψ</dt><dd>biên độ xác suất của hạt; bản thân ψ không đo được, chỉ \(|\psi|^{2}\) có nghĩa vật lý.</dd></div><div><dt>Lượng tử hóa</dt><dd>hạt bị giam chỉ có một số mức năng lượng, vì sóng phải “vừa khít” trong vùng giam.</dd></div><div><dt>Xuyên hầm</dt><dd>hạt có \(E\lt V_0\) vẫn qua được rào mỏng, vì ψ chỉ giảm dần trong rào chứ không về 0 ngay.</dd></div></dl>
+
+  <h2>Ba nguyên lý</h2>
+  <div class="grid3">
+    <div><b>Lượng tử năng lượng</b>$$E=h\nu$$</div>
+    <div><b>Lưỡng tính sóng–hạt</b>$$\lambda=\frac{h}{p}$$</div>
+    <div><b>Bất định</b>$$\Delta p\,\Delta x\ge\hbar$$</div>
+  </div>
+  <div class="eq must"><p class="cap"><span>Photon</span></p>$$E=h\nu=\frac{hc}{\lambda}\qquad E(\text{eV})\approx\frac{1.24}{\lambda(\mu\text{m})}$$</div>
+  <div class="eq must"><p class="cap"><span>Hiệu ứng quang điện</span></p>$$T_{max}=\tfrac12mv^{2}=h\nu-\Phi,\qquad \Phi=h\nu_0$$</div>
+  <figure data-fig="photo"></figure>
+  <ul>
+    <li>\(T_{max}\propto\nu\) · \(\nu\lt\nu_0\Rightarrow\) không có e⁻</li>
+    <li>cường độ ↑ ⇒ số e⁻ ↑, \(T_{max}\) không đổi</li>
+  </ul>
+  <div class="eq must"><p class="cap"><span>de Broglie</span></p>$$\lambda=\frac{h}{p}=\frac{h}{mv}$$</div>
+  <div class="eq must"><p class="cap"><span>Heisenberg</span></p>$$\Delta p\,\Delta x\ge\hbar,\qquad \Delta E\,\Delta t\ge\hbar$$</div>
+  <details class="ex"><summary>Ví dụ 2.1 <span>tia X, λ = 0.708×10⁻⁸ cm</span></summary><div class="body">
+    $$E=\frac{(6.625\times10^{-34})(3\times10^{10})}{0.708\times10^{-8}}=2.81\times10^{-15}\ \text{J}=\boxed{1.75\times10^{4}\ \text{eV}}$$
+  </div></details>
+  <details class="ex"><summary>Ví dụ 2.2 <span>electron, v = 10⁵ m/s</span></summary><div class="body">
+    $$\lambda=\frac{6.625\times10^{-34}}{(9.11\times10^{-31})(10^{5})}=\boxed{72.7\ \text{Å}}\ \gg a\ \Rightarrow\ \text{“thấy” mạng tinh thể}$$
+  </div></details>
+
+  <h2>Phương trình Schrödinger</h2>
+  <div class="eq must"><p class="cap"><span>Phụ thuộc thời gian</span></p>$$-\frac{\hbar^{2}}{2m}\frac{\partial^{2}\Psi}{\partial x^{2}}+V(x)\Psi=j\hbar\frac{\partial\Psi}{\partial t}$$</div>
+  $$\Psi(x,t)=\psi(x)\,e^{-j(E/\hbar)t}$$
+  <div class="eq must"><p class="cap"><span>Không phụ thuộc thời gian</span></p>$$\frac{d^{2}\psi}{dx^{2}}+\frac{2m}{\hbar^{2}}\big(E-V(x)\big)\psi=0$$</div>
+  <div class="eq must"><p class="cap"><span>Ý nghĩa & chuẩn hóa</span></p>$$|\Psi|^{2}=|\psi(x)|^{2}\ \ (\text{không phụ thuộc }t),\qquad \int_{-\infty}^{\infty}|\psi|^{2}dx=1$$</div>
+  <div class="flow"><span>\(\psi,\ \psi'\)</span><i>:</i><span>hữu hạn</span><span>đơn trị</span><span>liên tục</span><i>·</i><span>\(V=\infty\Rightarrow\psi=0\)</span></div>
+
+  <h2>Bốn bài toán thế năng</h2>
+  <h3>Electron tự do</h3>
+  <div class="eq must"><p class="cap"><span>\(V=0\) · sóng chạy \(Ae^{j(kx-\omega t)}\)</span></p>$$k=\frac{\sqrt{2mE}}{\hbar},\qquad E=\frac{\hbar^{2}k^{2}}{2m},\qquad p=\hbar k$$</div>
+  <h3>Giếng thế vô hạn</h3>
+  <div class="flow"><span>\(\psi(0)=\psi(a)=0\)</span><i>⇒</i><span>\(ka=n\pi\)</span><i>⇒</i><span>\(A=\sqrt{2/a}\)</span></div>
+  <div class="eq must"><p class="cap"><span>Năng lượng lượng tử hóa</span></p>$$E_n=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}},\qquad \psi_n=\sqrt{\tfrac2a}\sin\frac{n\pi x}{a}$$</div>
+  <div class="demo" id="d-well"><header><span class="ic"></span><b>Giếng thế vô hạn</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Bấm Chạy: \(\text{Re}\,\Psi=\psi_n\cos\omega_nt\), \(\omega_n\propto n^{2}\) — còn \(|\Psi|^{2}\) đứng yên.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="wA">a <output id="wAo"></output></label><input type="range" id="wA" min="2" max="30" step="0.5" value="5"></div>
+      <div class="ctrl"><label for="wM">m*/m₀ <output id="wMo"></output></label><input type="range" id="wM" min="0.05" max="1" step="0.01" value="1"></div>
+      <div class="ctrl"><label>Hiển thị</label><div class="seg" id="wV"><button data-v="psi" class="on">\(\psi\)</button><button data-v="p">\(|\psi|^{2}\)</button></div></div>
+      <div class="ctrl"><label>n</label><div class="seg" id="wN"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button type="button" id="wPlay" style="margin-left:6px">Chạy</button></div></div>
+    </div>
+    <svg class="plot tall" id="wP"></svg>
+    <div class="out" id="wOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 2.3 <span>a = 5 Å</span></summary><div class="body">
+    $$E_n=n^{2}\,\frac{(1.054\times10^{-34})^{2}\pi^{2}}{2(9.11\times10^{-31})(5\times10^{-10})^{2}}=n^{2}\,(1.51\ \text{eV})\ \Rightarrow\ \boxed{1.51,\ 6.04,\ 13.6\ \text{eV}}$$
+  </div></details>
+
+  <h3>Bậc thế và rào thế nhìn bằng ψ</h3>
+  <figure data-fig="barrier"></figure>
+  <h3>Bậc thế, \(E\lt V_0\)</h3>
+  $$\psi_1=A_1e^{jk_1x}+B_1e^{-jk_1x},\qquad \psi_2=A_2e^{-k_2x},\qquad k_2=\frac{\sqrt{2m(V_0-E)}}{\hbar}$$
+  <div class="flow"><span>\(R=1\)</span><i>nhưng</i><span>\(|\psi_2|^{2}\propto e^{-2k_2x}\ne0\)</span><i>⇒</i><span>hạt xâm nhập rào</span></div>
+  <div class="eq extra"><p class="cap"><span>Độ xuyên sâu</span></p>$$d=\frac{1}{k_2}$$</div>
+  <details class="ex"><summary>Ví dụ 2.4 <span>v = 10⁵ m/s, V₀ = 2E</span></summary><div class="body">
+    $$E=\tfrac12mv^{2}=4.56\times10^{-21}\ \text{J},\qquad d=\frac{\hbar}{\sqrt{2mE}}=\boxed{11.6\ \text{Å}}$$
+  </div></details>
+
+  <h3>Rào thế · xuyên hầm</h3>
+  <div class="eq must"><p class="cap"><span>Gần đúng, \(E\ll V_0\)</span></p>$$T\approx16\frac{E}{V_0}\Big(1-\frac{E}{V_0}\Big)e^{-2k_2a}$$</div>
+  <div class="eq extra"><p class="cap"><span>Chính xác</span></p>$$T=\Big[1+\frac{V_0^{2}\sinh^{2}(k_2a)}{4E(V_0-E)}\Big]^{-1}$$</div>
+  <div class="flow"><span>điốt xuyên hầm</span><span>flash</span><span>STM</span></div>
+  <div class="demo" id="d-tun"><header><span class="ic"></span><b>Xuyên hầm qua rào chữ nhật</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">— chính xác · - - gần đúng · trục T dạng log.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="tE">E <output id="tEo"></output></label><input type="range" id="tE" min="0.1" max="19.5" step="0.1" value="2"></div>
+      <div class="ctrl"><label for="tV">V₀ <output id="tVo"></output></label><input type="range" id="tV" min="1" max="30" step="0.5" value="20"></div>
+      <div class="ctrl"><label for="tA">a <output id="tAo"></output></label><input type="range" id="tA" min="0.5" max="20" step="0.1" value="3"></div>
+    </div>
+    <svg class="plot" id="tP"></svg>
+    <div class="out" id="tOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 2.5 <span>E = 2 eV, V₀ = 20 eV, a = 3 Å</span></summary><div class="body">
+    $$k_2=2.17\times10^{10}\ \text{m}^{-1},\qquad T=16(0.1)(0.9)\,e^{-2(2.17\times10^{10})(3\times10^{-10})}=\boxed{3.17\times10^{-6}}$$
+  </div></details>
+
+  <h2>Nguyên tử hydro</h2>
+  $$V(r)=-\frac{e^{2}}{4\pi\varepsilon_0r},\qquad \psi=R(r)\,\Theta(\theta)\,\Phi(\phi),\qquad \Phi=e^{jm\phi}$$
+  <div class="eq must"><p class="cap"><span>Mức năng lượng</span></p>$$E_n=-\frac{m_0e^{4}}{(4\pi\varepsilon_0)^{2}2\hbar^{2}n^{2}}=-\frac{13.6\ \text{eV}}{n^{2}}$$</div>
+  <table class="stack">
+    <thead><tr><th>Số lượng tử</th><th>Giá trị</th><th>Đặc trưng</th></tr></thead>
+    <tbody>
+      <tr><td>\(n\)</td><td>1, 2, 3…</td><td>năng lượng, kích thước</td></tr>
+      <tr><td>\(l\)</td><td>0 … n − 1</td><td>mômen quỹ đạo, hình dạng orbital</td></tr>
+      <tr><td>\(m\)</td><td>−l … +l</td><td>định hướng trong từ trường</td></tr>
+      <tr><td>\(s\)</td><td>±½</td><td>spin</td></tr>
+    </tbody>
+  </table>
+  <figure data-fig="hlevels"></figure>
+  <div class="eq extra"><p class="cap"><span>Trạng thái cơ bản</span></p>$$\psi_{100}=\frac{1}{\sqrt\pi}\Big(\frac1{a_0}\Big)^{3/2}e^{-r/a_0},\qquad a_0=\frac{4\pi\varepsilon_0\hbar^{2}}{m_0e^{2}}=0.529\ \text{Å}$$</div>
+  <div class="flow"><span>Pauli: \((n,l,m,s)\) không trùng</span><i>⇒</i><span>lớp \(n\): \(2n^{2}\) trạng thái</span><i>⇒</i><span>Si: 1s²2s²2p⁶<b>3s²3p²</b> → 4 e⁻ hóa trị</span></div>
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao năng lượng electron trong giếng bị lượng tử hóa?</summary><div class="body"><p>ψ phải bằng 0 ở hai thành giếng, nên chỉ những bước sóng \(\lambda=2a/n\) mới thỏa ⇒ chỉ một số E được phép.</p></div></details><details class="ex"><summary>Vì sao vật lớn không thể hiện tính sóng?</summary><div class="body"><p>λ = h/mv cực nhỏ khi m lớn, nhỏ hơn mọi kích thước có thể quan sát.</p></div></details></div>
+  <div class="quiz" data-q="ch2"></div>
+  <div class="endbox" data-end="ch2"></div>
+</section>
+
+<!-- ============================== CH3 ============================== -->
+<section class="page" id="p-ch3" data-ch="ch3">
+  <div class="crumb">Chương 3 · Buổi 4 · Neamen Ch.3</div>
+  <h1>Lý thuyết lượng tử chất rắn</h1>
+  <p class="lede">N nguyên tử → dải năng lượng → đếm ghế \(g(E)\) và xác suất ngồi \(f_F(E)\).</p>
+  <div class="syms">
+    <div><span class="s">\(E_c,\ E_v\)</span><small>đáy dải dẫn, đỉnh hóa trị</small></div>
+    <div><span class="s">\(E_g\)</span><small>độ rộng vùng cấm</small></div>
+    <div><span class="s">\(m^{*}\)</span><small>khối lượng hiệu dụng</small></div>
+    <div><span class="s">\(g(E)\)</span><small>mật độ trạng thái</small></div>
+    <div><span class="s">\(f_F(E)\)</span><small>xác suất chiếm</small></div>
+    <div><span class="s">\(E_F,\ kT\)</span><small>mức Fermi · 0.0259 eV</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(\dfrac{1}{m^{*}}=\dfrac{1}{\hbar^{2}}\dfrac{d^{2}E}{dk^{2}}\)</span><small>khối lượng hiệu dụng</small></div>
+    <div><span>\(g_c(E)\propto(m_n^{*})^{3/2}\sqrt{E-E_c}\)</span><small>mật độ trạng thái</small></div>
+    <div><span>\(f_F=\big[1+e^{(E-E_F)/kT}\big]^{-1}\)</span><small>Fermi–Dirac</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Dải năng lượng</dt><dd>N mức sát nhau sinh ra khi N nguyên tử ghép lại; dải cấm là khoảng không có trạng thái nào.</dd></div><div><dt>Lỗ trống</dt><dd>trạng thái trống trong dải hóa trị, chuyển động như một hạt mang điện +e.</dd></div><div><dt>Khối lượng hiệu dụng</dt><dd>khối lượng “giả” đã gộp ảnh hưởng của mạng tinh thể, nhờ đó vẫn dùng được \(F=m^{*}a\).</dd></div><div><dt>Mật độ trạng thái</dt><dd>số “chỗ” cho electron trên một đơn vị năng lượng, một đơn vị thể tích.</dd></div><div><dt>Mức Fermi</dt><dd>mức năng lượng có xác suất bị chiếm bằng ½; vị trí của nó cho biết bán dẫn nhiều electron hay nhiều lỗ trống.</dd></div><div><dt>Gần đúng Boltzmann</dt><dd>bỏ số 1 ở mẫu Fermi–Dirac; chỉ dùng khi trạng thái cách \(E_F\) từ 3kT trở lên (xác suất chiếm rất nhỏ).</dd></div></dl>
+
+  <h2>Hình thành dải</h2>
+  <figure data-fig="bandform"></figure>
+  <div class="flow"><span>1 nguyên tử: mức rời rạc</span><i>→</i><span>2: tách đôi (Pauli)</span><i>→</i><span>N: dải N mức</span></div>
+  <div class="flow"><span>Si: 3s² 3p²</span><i>→</i><span>dải hóa trị 4N trạng thái (đầy ở 0 K)</span><i>+</i><span>dải dẫn 4N (trống)</span><i>·</i><span>\(E_g=1.12\) eV</span></div>
+
+  <h2>Mô hình Kronig–Penney</h2>
+  <div class="eq extra"><p class="cap"><span>Thế tuần hoàn · Bloch \(\psi=u(x)e^{jkx}\)</span></p>$$P'\frac{\sin\alpha a}{\alpha a}+\cos\alpha a=\cos ka,\qquad \alpha^{2}=\frac{2mE}{\hbar^{2}},\quad P'=\frac{mV_0ba}{\hbar^{2}}$$</div>
+  $$|\text{VT}|\le1\ \Rightarrow\ \text{dải cho phép}\qquad |\text{VT}|\gt1\ \Rightarrow\ \text{dải cấm}$$
+  <div class="demo" id="d-kp"><header><span class="ic"></span><b>Kronig–Penney → dải năng lượng</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Trái: \(f(\alpha a)\), vùng xanh = cho phép. Phải: \(E\)–\(k\) vùng rút gọn. \(P'\to0\): parabol tự do · \(P'\uparrow\): dải hẹp lại.</p>
+    <div class="ctrls"><div class="ctrl"><label for="kpP">P′ <output id="kpPo"></output></label><input type="range" id="kpP" min="0" max="20" step="0.1" value="4.7"></div></div>
+    <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><svg class="plot" id="kpF"></svg><svg class="plot" id="kpE"></svg></div>
+    <div class="out" id="kpOut"></div>
+  </div></div>
+  <div class="flow"><span>\(P'=0\Rightarrow\alpha=k\): parabol</span><span>gián đoạn tại \(ka=n\pi\)</span><span>\(-\tfrac{\pi}{a}\le k\le\tfrac{\pi}{a}\)</span></div>
+
+  <h2>Dẫn điện trong chất rắn</h2>
+  <div class="grid3">
+    <div><b>T = 0 K</b>VB đầy, CB trống ⇒ \(\sigma=0\)</div>
+    <div><b>T &gt; 0 K</b>e⁻ → CB, để lại lỗ ở VB</div>
+    <div><b>Dải đầy</b>\(\sum v_i=0\Rightarrow J=0\)</div>
+  </div>
+  <div class="eq must"><p class="cap"><span>Khối lượng hiệu dụng</span></p>$$\frac{1}{m^{*}}=\frac{1}{\hbar^{2}}\frac{d^{2}E}{dk^{2}},\qquad E-E_c=\frac{\hbar^{2}k^{2}}{2m_n^{*}},\qquad F=m^{*}a=-e\mathcal E$$</div>
+  <div class="flow"><span>dải càng cong</span><i>⇒</i><span>\(m^{*}\) càng nhỏ</span><i>·</i><span>GaAs \(m_n^{*}=0.067m_0\)</span></div>
+  <div class="flow"><span>Lỗ trống: \(+e\)</span><span>\(m_p^{*}\gt0\)</span><span>\(J=+e\sum_{\text{trống}}v_i\)</span></div>
+  <figure data-fig="bandtypes"></figure>
+  <table class="stack">
+    <thead><tr><th></th><th>E<sub>g</sub></th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td>Cách điện</td><td>≈ 3.5 – 6 eV</td><td>SiO₂, kim cương</td></tr>
+      <tr><td>Bán dẫn</td><td>≈ 1 eV</td><td>Si 1.12 · GaAs 1.42 · Ge 0.66</td></tr>
+      <tr><td>Kim loại</td><td>dải đầy một phần / chồng lấn</td><td>Cu, Al</td></tr>
+    </tbody>
+  </table>
+  <div class="grid3">
+    <div><b>Vùng cấm thẳng</b>đáy CB và đỉnh VB cùng \(k\) · GaAs → LED, laser</div>
+    <div><b>Vùng cấm xiên</b>\(k\) khác nhau, cần phonon · Si, Ge</div>
+  </div>
+
+  <figure data-fig="direct"></figure>
+  <h2>Mật độ trạng thái</h2>
+  <div class="flow"><span>hộp 3D: \(k=n\pi/a\)</span><i>→</i><span>⅛ vỏ cầu × 2 spin</span><i>→</i><span>đổi \(k\to E\)</span></div>
+  <div class="eq extra"><p class="cap"><span>Electron tự do</span></p>$$g(E)=\frac{4\pi(2m)^{3/2}}{h^{3}}\sqrt E$$</div>
+  <div class="eq must"><p class="cap"><span>Dải dẫn · dải hóa trị</span></p>$$g_c(E)=\frac{4\pi(2m_n^{*})^{3/2}}{h^{3}}\sqrt{E-E_c},\qquad g_v(E)=\frac{4\pi(2m_p^{*})^{3/2}}{h^{3}}\sqrt{E_v-E}$$</div>
+  <details class="ex"><summary>Ví dụ <span>số trạng thái 0 → 1 eV</span></summary><div class="body">
+    $$N=\frac{4\pi(2m)^{3/2}}{h^{3}}\cdot\frac23E^{3/2}\Big|_0^{1\,\text{eV}}=\boxed{4.5\times10^{21}\ \text{cm}^{-3}}$$
+  </div></details>
+
+  <h2>Thống kê</h2>
+  <table class="stack">
+    <thead><tr><th>Phân bố</th><th>Hạt</th><th>Ví dụ</th></tr></thead>
+    <tbody><tr><td>Maxwell–Boltzmann</td><td>phân biệt được</td><td>khí loãng</td></tr><tr><td>Bose–Einstein</td><td>không Pauli</td><td>photon, phonon</td></tr><tr><td>Fermi–Dirac</td><td>Pauli, ≤ 1 hạt/trạng thái</td><td>electron</td></tr></tbody>
+  </table>
+  <div class="eq must"><p class="cap"><span>Fermi–Dirac</span></p>$$f_F(E)=\frac{N(E)}{g(E)}=\frac{1}{1+\exp\!\big(\frac{E-E_F}{kT}\big)}$$</div>
+  <div class="flow"><span>T = 0: bậc thang</span><span>\(f_F(E_F)=\tfrac12\)</span><span>\(f(E_F+\Delta)=1-f(E_F-\Delta)\)</span></div>
+  <div class="eq must"><p class="cap"><span>Xác suất trống</span></p>$$1-f_F(E)=\frac{1}{1+\exp\!\big(\frac{E_F-E}{kT}\big)}$$</div>
+  <div class="eq must"><p class="cap"><span>Boltzmann, \(E-E_F\ge3kT\)</span></p>$$f_F(E)\approx e^{-(E-E_F)/kT},\qquad kT_{300\text{K}}=0.0259\ \text{eV}$$</div>
+  <div class="demo" id="d-fd"><header><span class="ic"></span><b>Fermi–Dirac vs Boltzmann</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">— \(f_F\) · — \(1-f_F\) · - - Boltzmann. Kéo \(E\) về gần \(E_F\) để thấy gần đúng sai.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="fT">T <output id="fTo"></output></label><input type="range" id="fT" min="0" max="1000" step="10" value="300"></div>
+      <div class="ctrl"><label for="fE">E − E<sub>F</sub> <output id="fEo"></output></label><input type="range" id="fE" min="-0.3" max="0.3" step="0.005" value="0.0259"></div>
+    </div>
+    <svg class="plot" id="fP"></svg>
+    <div class="out" id="fOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 3.1 <span>E = E<sub>F</sub> + kT</span></summary><div class="body">$$f_F=\frac{1}{1+e}=\boxed{0.269}$$</div></details>
+  <details class="ex"><summary>Ví dụ 3.2 <span>1% trống ở E<sub>F</sub> − 0.30 eV</span></summary><div class="body">
+    $$\frac{1}{1+e^{0.30/kT}}=0.01\Rightarrow kT=0.0653\ \text{eV}\Rightarrow\boxed{T\approx756\ \text{K}}$$
+  </div></details>
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao Si là bán dẫn vùng cấm xiên?</summary><div class="body"><p>Đáy dải dẫn của Si không nằm ở k = 0 như đỉnh dải hóa trị; chuyển mức cần thêm phonon mang động lượng ⇒ Si phát quang kém, GaAs (thẳng) dùng làm LED, laser.</p></div></details><details class="ex"><summary>Vì sao dải đầy hoàn toàn không dẫn điện?</summary><div class="body"><p>Mọi trạng thái +k và −k đều bị chiếm, tổng vận tốc bằng 0 và không còn chỗ trống để electron đổi trạng thái.</p></div></details><details class="ex"><summary>Vì sao lỗ trống có khối lượng hiệu dụng dương?</summary><div class="body"><p>Đỉnh dải hóa trị cong xuống (d²E/dk² &lt; 0) nên electron ở đó có m* âm; trạng thái trống tương đương một hạt +e với m* &gt; 0.</p></div></details><details class="ex"><summary>Khi nào không được dùng Boltzmann?</summary><div class="body"><p>Khi trạng thái cách E<sub>F</sub> dưới ~3kT: xác suất chiếm không còn ≪ 1, bỏ số 1 ở mẫu sẽ sai lớn.</p></div></details></div>
+  <div class="quiz" data-q="ch3"></div>
+  <div class="endbox" data-end="ch3"></div>
+</section>
+
+<!-- ============================== CH4 ============================== -->
+<section class="page" id="p-ch4" data-ch="ch4">
+  <div class="crumb">Chương 4 · Buổi 6 · Neamen §4.1–4.2</div>
+  <h1>Bán dẫn ở trạng thái cân bằng</h1>
+  <p class="lede">\(n_0=\int g_c f_F\,dE\) → các công thức gọn cho \(n_0,\ p_0,\ n_i\).</p>
+  <div class="syms">
+    <div><span class="s">\(n_0,\ p_0\)</span><small>e⁻, lỗ cân bằng · cm⁻³</small></div>
+    <div><span class="s">\(N_c,\ N_v\)</span><small>mật độ trạng thái hiệu dụng</small></div>
+    <div><span class="s">\(n_i\)</span><small>nồng độ thuần</small></div>
+    <div><span class="s">\(E_{Fi}\)</span><small>mức Fermi thuần</small></div>
+    <div><span class="s">\(N_d,\ E_d\)</span><small>donor</small></div>
+    <div><span class="s">\(N_a,\ E_a\)</span><small>acceptor</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(n_0=N_ce^{-(E_c-E_F)/kT},\quad p_0=N_ve^{-(E_F-E_v)/kT}\)</span><small>Boltzmann</small></div>
+    <div><span>\(n_i^{2}=N_cN_ve^{-E_g/kT}\)</span><small>Si: 1.5×10¹⁰ cm⁻³</small></div>
+    <div><span>\(N\propto T^{3/2},\quad kT\propto T\)</span><small>đổi cả hai!</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Cân bằng nhiệt</dt><dd>không có kích thích ngoài; sinh = tái hợp và \(E_F\) không đổi trên toàn mẫu.</dd></div><div><dt>N<sub>c</sub>, N<sub>v</sub></dt><dd>số trạng thái “hiệu dụng”, như thể cả dải dồn về đúng mép dải.</dd></div><div><dt>Bán dẫn thuần</dt><dd>không tạp chất; mỗi electron dẫn đi kèm đúng một lỗ trống, nên \(n_0=p_0=n_i\).</dd></div><div><dt>Donor</dt><dd>tạp nhường electron (nhóm V trong Si), để lại ion dương cố định.</dd></div><div><dt>Acceptor</dt><dd>tạp nhận electron (nhóm III), để lại ion âm cố định và một lỗ trống.</dd></div><div><dt>Năng lượng ion hóa</dt><dd>năng lượng tách electron khỏi donor (~0.045 eV ≪ E<sub>g</sub>), nên ở 300 K gần như mọi donor đã ion hóa.</dd></div></dl>
+  <div class="note"><b>Cân bằng nhiệt:</b> không \(\mathcal E\), không \(B\), không \(\nabla T\), không chiếu sáng.</div>
+
+  <h2>Hạt tải: n₀ và p₀</h2>
+  $$n(E)=g_c(E)\,f_F(E),\qquad p(E)=g_v(E)\,\big[1-f_F(E)\big]$$
+  <figure data-fig="gfn"></figure>
+  <div class="eq extra"><p class="cap"><span>Dạng tích phân</span></p>$$n_0=\int_{E_c}^{\infty}g_c(E)f_F(E)\,dE$$</div>
+  <div class="eq must"><p class="cap"><span>Electron</span></p>$$n_0=N_c\exp\!\Big[-\frac{E_c-E_F}{kT}\Big],\qquad N_c=2\Big(\frac{2\pi m_n^{*}kT}{h^{2}}\Big)^{3/2}$$</div>
+  <div class="eq must"><p class="cap"><span>Lỗ trống</span></p>$$p_0=N_v\exp\!\Big[-\frac{E_F-E_v}{kT}\Big],\qquad N_v=2\Big(\frac{2\pi m_p^{*}kT}{h^{2}}\Big)^{3/2}$$</div>
+  <table class="stack">
+    <thead><tr><th>300 K</th><th>N<sub>c</sub> (cm⁻³)</th><th>N<sub>v</sub> (cm⁻³)</th><th>mₙ*/m₀</th><th>mₚ*/m₀</th></tr></thead>
+    <tbody>
+      <tr><td>Si</td><td class="n">2.8×10¹⁹</td><td class="n">1.04×10¹⁹</td><td class="n">1.08</td><td class="n">0.56</td></tr>
+      <tr><td>GaAs</td><td class="n">4.7×10¹⁷</td><td class="n">7.0×10¹⁸</td><td class="n">0.067</td><td class="n">0.48</td></tr>
+      <tr><td>Ge</td><td class="n">1.04×10¹⁹</td><td class="n">6.0×10¹⁸</td><td class="n">0.55</td><td class="n">0.37</td></tr>
+    </tbody>
+  </table>
+  <div class="eq must"><p class="cap"><span>Đổi theo T</span></p>$$N(T)=N(300)\Big(\frac{T}{300}\Big)^{3/2},\qquad kT=0.0259\,\frac{T}{300}\ \text{eV}$$</div>
+  <div class="warn"><b>Lỗi phổ biến nhất:</b> đổi \(T\) nhưng quên đổi \(N_c,N_v\) hoặc \(kT\).</div>
+  <details class="ex"><summary>Ví dụ 4.1 <span>Si 300 K, E<sub>c</sub> − E<sub>F</sub> = 0.25 eV</span></summary><div class="body">
+    $$f_F(E_c+\tfrac{kT}{2})\approx e^{-10.2}=3.9\times10^{-5},\qquad n_0=2.8\times10^{19}e^{-0.25/0.0259}=\boxed{1.8\times10^{15}\ \text{cm}^{-3}}$$
+    <p>xác suất \(10^{-5}\) × số ghế \(10^{19}\) → vẫn \(10^{15}\).</p>
+  </div></details>
+  <details class="ex"><summary>Ví dụ 4.2 <span>Si 400 K, E<sub>F</sub> − E<sub>v</sub> = 0.27 eV</span></summary><div class="body">
+    $$N_v=1.04\times10^{19}\Big(\tfrac{400}{300}\Big)^{3/2}=1.60\times10^{19},\quad kT=0.03453,\quad p_0=\boxed{6.43\times10^{15}\ \text{cm}^{-3}}$$
+  </div></details>
+
+  <h2>Nồng độ thuần nᵢ</h2>
+  <div class="flow"><span>thuần</span><i>⇒</i><span>\(n_0=p_0=n_i\)</span><i>·</i><span>\(E_F=E_{Fi}\)</span></div>
+  <div class="eq must"><p class="cap"><span>Nồng độ thuần</span></p>$$n_i^{2}=N_cN_v\exp\!\Big[-\frac{E_g}{kT}\Big]$$</div>
+  <table class="stack">
+    <thead><tr><th>300 K</th><th>E<sub>g</sub> (eV)</th><th>nᵢ (cm⁻³)</th></tr></thead>
+    <tbody><tr><td>Si</td><td class="n">1.12</td><td class="n">1.5×10¹⁰</td></tr><tr><td>GaAs</td><td class="n">1.42</td><td class="n">1.8×10⁶</td></tr><tr><td>Ge</td><td class="n">0.66</td><td class="n">2.4×10¹³</td></tr></tbody>
+  </table>
+  <div class="warn"><b>Chú ý:</b> thay số Si vào công thức ra ≈ 7×10⁹; bài tập dùng giá trị bảng 1.5×10¹⁰.</div>
+  <div class="eq extra"><p class="cap"><span>Theo nhiệt độ</span></p>$$n_i\propto T^{3/2}e^{-E_g/2kT}$$</div>
+  <div class="demo" id="d-ni"><header><span class="ic"></span><b>nᵢ(T): Si · GaAs · Ge</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Neo vào \(n_i(300\,\text{K})\) của bảng, nhân \(T^{3/2}e^{-E_g/2kT}\).</p>
+    <div class="ctrls"><div class="ctrl"><label for="nT">T <output id="nTo"></output></label><input type="range" id="nT" min="200" max="700" step="5" value="300"></div></div>
+    <svg class="plot" id="nP"></svg>
+    <div class="out" id="nOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 4.3 <span>Si ở 250 K và 400 K (theo công thức)</span></summary><div class="body">
+    $$250\text{ K}: n_i=\boxed{7.0\times10^{7}}\qquad 400\text{ K}: n_i=\boxed{2.38\times10^{12}}\ \text{cm}^{-3}\qquad \Delta T=150\text{ K}\Rightarrow\times34\,000$$
+  </div></details>
+
+  <h2>Mức Fermi thuần</h2>
+  <div class="flow"><span>\(n_0=p_0\)</span><i>⇒</i><span>\(E_{Fi}=\tfrac12(E_c+E_v)+\tfrac12kT\ln\tfrac{N_v}{N_c}\)</span></div>
+  <div class="eq must"><p class="cap"><span>So với giữa dải cấm</span></p>$$E_{Fi}-E_{\text{midgap}}=\frac34kT\ln\Big(\frac{m_p^{*}}{m_n^{*}}\Big)$$</div>
+  <details class="ex"><summary>Ví dụ 4.4 <span>Si 300 K</span></summary><div class="body">
+    $$\tfrac34(0.0259)\ln\frac{0.56}{1.08}=\boxed{-12.8\ \text{meV}}\ \ll\ \tfrac{E_g}{2}=560\ \text{meV}$$
+  </div></details>
+
+  <h2>Donor & acceptor</h2>
+  $$\text{Si thuần: }\ \rho=\frac{1}{en_i(\mu_n+\mu_p)}\approx2.3\times10^{5}\ \Omega\cdot\text{cm}\ \Rightarrow\ \text{cần pha tạp}$$
+  <div class="grid3">
+    <div><b>Donor — nhóm V (P, As)</b>e⁻ thứ 5 lỏng · \(E_d\) ngay dưới \(E_c\)<br>ion hóa → \(N_d^{+}\) + e⁻ ⇒ loại n</div>
+    <div><b>Acceptor — nhóm III (B, Al)</b>thiếu 1 e⁻ · \(E_a\) ngay trên \(E_v\)<br>ion hóa → \(N_a^{-}\) + lỗ ⇒ loại p</div>
+  </div>
+
+  <figure data-fig="dopebond"></figure>
+  <figure data-fig="dopeband"></figure>
+  <h2>Năng lượng ion hóa</h2>
+  <div class="eq must"><p class="cap"><span>Mô hình Bohr trong tinh thể (\(m_0\to m^{*}\), \(\varepsilon_0\to\varepsilon_r\varepsilon_0\))</span></p>$$r_n=n^{2}\varepsilon_r\frac{m_0}{m^{*}}a_0,\qquad E\approx-\frac{m^{*}}{m_0}\frac{13.6\ \text{eV}}{\varepsilon_r^{2}}$$</div>
+  <details class="ex"><summary>Ví dụ <span>Si: m* = 0.26 m₀, εᵣ = 11.7</span></summary><div class="body">
+    $$r_1=\frac{11.7}{0.26}(0.529)=\boxed{24\ \text{Å}}\approx4.4a,\qquad E=-\frac{0.26\times13.6}{11.7^{2}}=\boxed{-25.8\ \text{meV}}\approx kT$$
+  </div></details>
+  <table class="stack">
+    <thead><tr><th>Tạp</th><th>Loại</th><th>Si (eV)</th><th>Ge (eV)</th></tr></thead>
+    <tbody>
+      <tr><td>P</td><td>donor</td><td class="n">0.045</td><td class="n">0.012</td></tr>
+      <tr><td>As</td><td>donor</td><td class="n">0.05</td><td class="n">0.0127</td></tr>
+      <tr><td>B</td><td>acceptor</td><td class="n">0.045</td><td class="n">0.0104</td></tr>
+      <tr><td>Al</td><td>acceptor</td><td class="n">0.06</td><td class="n">0.0102</td></tr>
+    </tbody>
+  </table>
+  <div class="flow"><span>GaAs: VI→As = donor</span><span>II→Ga = acceptor</span><span>IV (Si): lưỡng tính</span></div>
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao phải pha tạp?</summary><div class="body"><p>Si thuần có nᵢ quá nhỏ (ρ ~ 2×10⁵ Ω·cm) và nᵢ đổi rất mạnh theo T; pha tạp cho nồng độ hạt tải lớn, xác định và ổn định theo nhiệt độ.</p></div></details><details class="ex"><summary><b>Vì sao E<sub>Fi</sub> nằm gần giữa dải cấm?</b></summary><div class="body"><p>n₀ = p₀ và N<sub>c</sub>, N<sub>v</sub> cùng bậc ⇒ E<sub>F</sub> phải cách đều hai mép; lệch nhẹ vì mₚ* ≠ mₙ*.</p></div></details><details class="ex"><summary>Vì sao nᵢ tăng rất nhanh theo T?</summary><div class="body"><p>nᵢ ∝ T<sup>3/2</sup>e<sup>−E<sub>g</sub>/2kT</sup>: hàm mũ của 1/T áp đảo hệ số T<sup>3/2</sup>.</p></div></details><details class="ex"><summary>Vì sao ở 300 K gần như mọi donor đều ion hóa?</summary><div class="body"><p>Năng lượng ion hóa (~0.045 eV) chỉ cỡ vài kT, trong khi số trạng thái ở dải dẫn (N<sub>c</sub>) rất lớn.</p></div></details></div>
+  <div class="quiz" data-q="ch4"></div>
+  <div class="endbox" data-end="ch4"></div>
+</section>
+
+<!-- ============================== CH5 ============================== -->
+<section class="page" id="p-ch5" data-ch="ch5">
+  <div class="crumb">Chương 5 · Buổi 7 · Neamen §4.3–4.6</div>
+  <h1>Bán dẫn ngoại lai & suy biến</h1>
+  <p class="lede">Cho \(N_d,\ N_a,\ T\) → tìm \(n_0,\ p_0,\ E_F\).</p>
+  <div class="syms">
+    <div><span class="s">\(E_F-E_{Fi}\)</span><small>&gt; 0: loại n · &lt; 0: loại p</small></div>
+    <div><span class="s">\(N_d^{+},\ N_a^{-}\)</span><small>tạp đã ion hóa</small></div>
+    <div><span class="s">\(n_d,\ p_a\)</span><small>hạt còn ở mức tạp</small></div>
+    <div><span class="s">\(\eta_F\)</span><small>(E<sub>F</sub> − E<sub>c</sub>)/kT</small></div>
+    <div><span class="s">\(F_{1/2}\)</span><small>tích phân Fermi–Dirac</small></div>
+    <div><span class="s">\(g\)</span><small>thừa số suy biến</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(n_0p_0=n_i^{2}\)</span><small>không suy biến</small></div>
+    <div><span>\(n_0=\tfrac{N_d-N_a}{2}+\sqrt{(\tfrac{N_d-N_a}{2})^{2}+n_i^{2}}\)</span><small>trung hòa điện</small></div>
+    <div><span>\(E_F-E_{Fi}=kT\ln(n_0/n_i)\)</span><small>vị trí E<sub>F</sub></small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Bán dẫn ngoại lai</dt><dd>bán dẫn được pha tạp để một loại hạt tải chiếm ưu thế.</dd></div><div><dt>Hạt đa số / thiểu số</dt><dd>loại n: e⁻ là đa số, lỗ là thiểu số (loại p ngược lại); thiểu số = \(n_i^{2}/\)đa số.</dd></div><div><dt>Ion hóa hoàn toàn</dt><dd>mọi tạp đã nhường/nhận electron: \(N_d^{+}=N_d,\ N_a^{-}=N_a\).</dd></div><div><dt>Bán dẫn bù trừ</dt><dd>có cả donor lẫn acceptor; chúng triệt nhau, chỉ hiệu \(N_d-N_a\) quyết định.</dd></div><div><dt>Trung hòa điện</dt><dd>trong mẫu đồng nhất, tổng điện tích dương bằng tổng điện tích âm.</dd></div><div><dt>Suy biến</dt><dd>pha tạp quá cao làm \(E_F\) đi vào dải; Boltzmann không còn đúng.</dd></div></dl>
+
+  <h2>Loại n, loại p</h2>
+  $$E_F\gt E_{Fi}\Rightarrow n_0\gt p_0\ (\text{n})\qquad E_F\lt E_{Fi}\Rightarrow p_0\gt n_0\ (\text{p})$$
+  <figure data-fig="fermipos"></figure>
+  <details class="ex"><summary>Ví dụ <span>Si, E<sub>c</sub> − E<sub>F</sub> = 0.25 eV</span></summary><div class="body">
+    $$n_0=2.8\times10^{19}e^{-0.25/0.0259}=1.8\times10^{15},\qquad p_0=1.04\times10^{19}e^{-0.87/0.0259}=2.7\times10^{4}\ \Rightarrow\ \boxed{\text{loại n}}$$
+  </div></details>
+
+  <h2>Tích n₀p₀</h2>
+  <div class="eq must"><p class="cap"><span>Theo \(E_F-E_{Fi}\)</span></p>$$n_0=n_ie^{(E_F-E_{Fi})/kT},\qquad p_0=n_ie^{-(E_F-E_{Fi})/kT}$$</div>
+  <div class="eq must"><p class="cap"><span>Định luật tác dụng khối lượng</span></p>$$n_0p_0=n_i^{2}=N_cN_ve^{-E_g/kT}$$</div>
+  <div class="warn"><b>Chỉ đúng</b> khi dùng được Boltzmann (không suy biến).</div>
+
+  <h2>Tích phân Fermi–Dirac</h2>
+  <div class="eq extra"><p class="cap"><span>Khi Boltzmann sai</span></p>$$n_0=\frac{2}{\sqrt\pi}N_cF_{1/2}(\eta_F),\qquad F_{1/2}(\eta_F)=\int_0^{\infty}\frac{\eta^{1/2}d\eta}{1+e^{\eta-\eta_F}},\qquad \eta_F=\frac{E_F-E_c}{kT}$$</div>
+  <details class="ex"><summary>Ví dụ <span>η<sub>F</sub> = 2 (E<sub>F</sub> trong dải dẫn)</span></summary><div class="body">
+    $$F_{1/2}(2)\approx2.50\Rightarrow n_0=\tfrac{2}{\sqrt\pi}(2.8\times10^{19})(2.50)=\boxed{7.9\times10^{19}}$$
+    $$\text{Boltzmann: }2.8\times10^{19}e^{2}=2.07\times10^{20}\ \ (\text{sai}\times2.6)$$
+    <p class="vi">Slide đọc đồ thị \(F_{1/2}\approx2.7\) → 8.5×10¹⁹.</p>
+  </div></details>
+
+  <h2>Suy biến vs không suy biến</h2>
+  <table class="stack">
+    <thead><tr><th></th><th>Không suy biến</th><th>Suy biến</th></tr></thead>
+    <tbody>
+      <tr><td>Pha tạp</td><td>\(\ll N_c,\ N_v\)</td><td>\(\gtrsim N_c,\ N_v\)</td></tr>
+      <tr><td>Mức tạp</td><td>rời rạc</td><td>dải tạp, chồng lên CB/VB</td></tr>
+      <tr><td>E<sub>F</sub></td><td>trong dải cấm, ≥ 3kT tới mép</td><td>trong CB (n) / VB (p)</td></tr>
+      <tr><td>Thống kê</td><td>Boltzmann</td><td>Fermi–Dirac</td></tr>
+      <tr><td>σ(T)</td><td>tăng theo T</td><td>gần như kim loại</td></tr>
+    </tbody>
+  </table>
+  <div class="eq must"><p class="cap"><span>Tiêu chí không suy biến</span></p>$$E_c-E_F\ge3kT\quad\text{và}\quad E_F-E_v\ge3kT$$</div>
+  <table class="stack use"><thead><tr><th>Công thức</th><th>Dùng được khi</th></tr></thead><tbody><tr><td>\(n_0=N_ce^{-(E_c-E_F)/kT}\), \(n_0p_0=n_i^{2}\)</td><td>E<sub>F</sub> cách mép dải ≥ 3kT (không suy biến)</td></tr><tr><td>\(n_0\approx N_d-N_a\)</td><td>ion hóa hoàn toàn và \(N_d-N_a\gg n_i\)</td></tr><tr><td>công thức căn bậc hai</td><td>\(|N_d-N_a|\) cỡ \(n_i\) (T cao hoặc pha tạp rất thấp)</td></tr><tr><td>\(F_{1/2}(\eta_F)\)</td><td>suy biến: E<sub>F</sub> gần hoặc trong dải</td></tr><tr><td>thống kê donor (n<sub>d</sub>)</td><td>T thấp — vùng đóng băng</td></tr></tbody></table>
+
+  <h2>Thống kê donor & acceptor</h2>
+  <div class="eq must"><p class="cap"><span>Electron ở mức donor (½ do spin)</span></p>$$n_d=\frac{N_d}{1+\frac12e^{(E_d-E_F)/kT}}=N_d-N_d^{+}$$</div>
+  <div class="eq extra"><p class="cap"><span>Lỗ ở mức acceptor, \(g=4\)</span></p>$$p_a=\frac{N_a}{1+\frac1ge^{(E_F-E_a)/kT}}=N_a-N_a^{-}$$</div>
+  <div class="eq extra"><p class="cap"><span>Tỉ lệ còn ở donor</span></p>$$\frac{n_d}{n_d+n_0}=\frac{1}{1+\frac{N_c}{2N_d}e^{-(E_c-E_d)/kT}}$$</div>
+  <details class="ex"><summary>Ví dụ <span>P trong Si, N<sub>d</sub> = 10¹⁶, 300 K</span></summary><div class="body">
+    $$\frac{n_d}{n_d+n_0}=\frac{1}{1+\frac{2.8\times10^{19}}{2\times10^{16}}e^{-0.045/0.0259}}=\boxed{0.41\%}\ \Rightarrow\ \text{ion hóa hoàn toàn}$$
+  </div></details>
+  <details class="ex"><summary>Ví dụ <span>B, N<sub>a</sub> = 10¹⁶: T để 90% ion hóa</span></summary><div class="body">
+    $$\frac{1}{1+\frac{N_v(T)}{4N_a}e^{-0.045/kT}}=0.1\ \Rightarrow\ \boxed{T\approx193\ \text{K}}$$
+  </div></details>
+  <div class="flow"><span>T → 0 K</span><i>⇒</i><span>donor giữ e⁻, \(n_0\to0\)</span><i>⇒</i><span>đóng băng (freeze-out)</span></div>
+
+  <h2>Trung hòa điện</h2>
+  <div class="eq must"><p class="cap"><span>Tổng điện tích = 0</span></p>$$n_0+N_a^{-}=p_0+N_d^{+}\ \xrightarrow{\text{ion hóa hoàn toàn}}\ n_0+N_a=p_0+N_d$$</div>
+  <div class="flow"><span>\(p_0=n_i^{2}/n_0\)</span><i>⇒</i><span>\(n_0^{2}-(N_d-N_a)n_0-n_i^{2}=0\)</span></div>
+  <div class="eq must"><p class="cap"><span>Loại n</span></p>$$n_0=\frac{N_d-N_a}{2}+\sqrt{\Big(\frac{N_d-N_a}{2}\Big)^{2}+n_i^{2}}$$</div>
+  <div class="eq must"><p class="cap"><span>Loại p</span></p>$$p_0=\frac{N_a-N_d}{2}+\sqrt{\Big(\frac{N_a-N_d}{2}\Big)^{2}+n_i^{2}}$$</div>
+  <div class="flow"><span>\(|N_d-N_a|\gg n_i\)</span><i>⇒</i><span>đa số ≈ \(|N_d-N_a|\)</span><i>⇒</i><span>thiểu số = \(n_i^{2}/\)đa số</span></div>
+  <details class="ex"><summary>Ví dụ <span>Si 300 K</span></summary><div class="body">
+    $$\text{(a) }N_d=10^{16}:\ p_0=\frac{(1.5\times10^{10})^{2}}{10^{16}}=\boxed{2.25\times10^{4}}\qquad \text{(b) }N_d-N_a=3\times10^{15}:\ p_0=\boxed{7.5\times10^{4}}$$
+  </div></details>
+  <div class="grid3">
+    <div><b>T thấp</b>đóng băng · ion hóa một phần</div>
+    <div><b>T vừa</b>ngoại lai · \(n_0\approx N_d\)</div>
+    <div><b>T cao</b>thuần · \(n_i\gt N_d\)</div>
+  </div>
+
+  <figure data-fig="tregimes"></figure>
+  <h2>Vị trí mức Fermi</h2>
+  <div class="eq must"><p class="cap"><span>Theo mép dải</span></p>$$E_c-E_F=kT\ln\frac{N_c}{n_0},\qquad E_F-E_v=kT\ln\frac{N_v}{p_0}$$</div>
+  <div class="eq must"><p class="cap"><span>Theo \(E_{Fi}\)</span></p>$$E_F-E_{Fi}=kT\ln\frac{n_0}{n_i},\qquad E_{Fi}-E_F=kT\ln\frac{p_0}{n_i}$$</div>
+  <div class="flow"><span>\(N_d\uparrow\Rightarrow E_F\to E_c\)</span><span>\(N_a\uparrow\Rightarrow E_F\to E_v\)</span><span>\(T\uparrow\Rightarrow E_F\to E_{Fi}\)</span><span>bù trừ: \(N_d\to N_d-N_a\)</span></div>
+  <details class="ex"><summary>Ví dụ <span>Si loại n, N<sub>d</sub> = 10¹⁶, 300 K</span></summary><div class="body">
+    $$E_c-E_F=0.0259\ln\frac{2.8\times10^{19}}{10^{16}}=\boxed{0.206\ \text{eV}},\qquad E_F-E_{Fi}=0.0259\ln\frac{10^{16}}{1.5\times10^{10}}=\boxed{0.347\ \text{eV}}$$
+  </div></details>
+  <div class="demo" id="d-car"><header><span class="ic"></span><b>Nồng độ hạt tải & giản đồ dải</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Giải \(n_0+N_a^{-}=p_0+N_d^{+}\) bằng số · số chấm ∝ \(\log_{10}n\) · trượt hết sang trái = không pha tạp.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label>Vật liệu</label><div class="seg" id="cMat"><button data-v="Si" class="on">Si</button><button data-v="GaAs">GaAs</button><button data-v="Ge">Ge</button></div></div>
+      <div class="ctrl"><label for="cT">T <output id="cTo"></output></label><input type="range" id="cT" min="30" max="700" step="5" value="300"></div>
+      <div class="ctrl"><label for="cNd">N<sub>d</sub> <output id="cNdo"></output></label><input type="range" id="cNd" min="11" max="20" step="0.1" value="16"></div>
+      <div class="ctrl"><label for="cNa">N<sub>a</sub> <output id="cNao"></output></label><input type="range" id="cNa" min="11" max="20" step="0.1" value="11"></div>
+    </div>
+    <label class="donebtn" style="margin:0 0 10px;font-size:15px"><input type="checkbox" id="cInc" checked>Ion hóa không hoàn toàn (g<sub>d</sub> = 2, g<sub>a</sub> = 4)</label>
+    <div class="two"><svg class="plot tall" id="cP"></svg><svg class="plot tall" id="cB"></svg></div>
+    <div class="out" id="cOut"></div>
+    <div class="msg" id="cMsg"></div>
+  </div></div>
+  <div class="tip"><b>Cân bằng ⇒ E<sub>F</sub> phẳng</b> trong toàn hệ, kể cả khi ghép vật liệu khác nhau — nền tảng của chuyển tiếp pn.</div>
+  <figure data-fig="falign"></figure>
+  <div class="warn"><b>Đính chính slide Buổi 7:</b><br>· Trang 6: \(E_F\lt E_{Fi}\) thì <b>lỗ trống</b> nhiều hơn electron (slide ghi ngược).<br>· Trang 8: “\(n_0\approx p_0^{11}\)” phải hiểu là \(n_0\) lớn hơn \(p_0\) khoảng 11 bậc.<br>· Trang 22: \(n_d\approx2N_d\,e^{-(E_d-E_F)/kT}\), thiếu dấu trừ.<br>· Trang 27 – 28: mẫu số là \(4N_a=4\times10^{16}\) vì \(g=4\), và \(N_v=1.04\times10^{19}\).<br>· Trang 47: hình (b) loại p ứng với \(N_a\gt N_d\).</div>
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao n₀p₀ = nᵢ² không còn đúng khi suy biến?</summary><div class="body"><p>Công thức suy ra từ gần đúng Boltzmann; khi E<sub>F</sub> gần hoặc nằm trong dải, xác suất chiếm không còn ≪ 1 nên Boltzmann — và cả tích — đều sai.</p></div></details><details class="ex"><summary>Vì sao thêm donor làm lỗ trống giảm xuống dưới nᵢ?</summary><div class="body"><p>Electron dư tái hợp với lỗ trống nhiều hơn cho tới khi np lại bằng nᵢ².</p></div></details><details class="ex"><summary>Vì sao ở nhiệt độ cao mọi bán dẫn đều như bán dẫn thuần?</summary><div class="body"><p>nᵢ tăng theo hàm mũ và vượt N<sub>d</sub> ⇒ E<sub>F</sub> tiến về E<sub>Fi</sub>.</p></div></details><details class="ex"><summary>Vì sao n₀ → 0 khi T → 0 K (đóng băng)?</summary><div class="body"><p>Không còn nhiệt năng để ion hóa donor: electron ở lại mức E<sub>d</sub>.</p></div></details></div>
+  <div class="quiz" data-q="ch5"></div>
+  <div class="endbox" data-end="ch5"></div>
+</section>
+
+<!-- ============================== CH6 ============================== -->
+<section class="page" id="p-ch6" data-ch="ch6">
+  <div class="crumb">Chương 6 · Buổi 9 · Neamen Ch.5</div>
+  <h1>Hiện tượng vận chuyển hạt tải</h1>
+  <p class="lede">Dòng = trôi (do \(\mathcal E\)) + khuếch tán (do \(\nabla n\)). Hall đo loại, nồng độ, \(\mu\).</p>
+  <div class="syms">
+    <div><span class="s">\(\mathcal E\)</span><small>điện trường · V/cm</small></div>
+    <div><span class="s">\(v_d=\mu\mathcal E\)</span><small>vận tốc trôi</small></div>
+    <div><span class="s">\(\mu\)</span><small>độ linh động · cm²/V·s</small></div>
+    <div><span class="s">\(\sigma,\ \rho\)</span><small>độ dẫn · điện trở suất</small></div>
+    <div><span class="s">\(D\)</span><small>hệ số khuếch tán · cm²/s</small></div>
+    <div><span class="s">\(V_H,\ R_H\)</span><small>điện áp, hệ số Hall</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(J=e(\mu_nn+\mu_pp)\mathcal E+eD_n\tfrac{dn}{dx}-eD_p\tfrac{dp}{dx}\)</span><small>dòng tổng</small></div>
+    <div><span>\(D/\mu=kT/e\)</span><small>Einstein · 0.0259 V</small></div>
+    <div><span>\(V_H=I_xB_z/(epd)\)</span><small>Hall (loại p)</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Trôi</dt><dd>chuyển động có hướng do điện trường, chồng lên chuyển động nhiệt hỗn loạn.</dd></div><div><dt>Độ linh động μ</dt><dd>vận tốc trôi trên một đơn vị điện trường; lớn khi ít va chạm (τ dài) và m* nhỏ.</dd></div><div><dt>Khuếch tán</dt><dd>hạt tự đi từ nơi đặc sang nơi loãng, không cần lực.</dd></div><div><dt>Hệ thức Einstein</dt><dd>D và μ cùng do tán xạ quyết định, nên tỉ số của chúng chỉ phụ thuộc T.</dd></div><div><dt>Hiệu ứng Hall</dt><dd>từ trường đẩy hạt tải dồn về một mặt, sinh điện áp ngang V<sub>H</sub>; dấu V<sub>H</sub> cho biết loại hạt tải.</dd></div></dl>
+
+  <h2>Dòng trôi</h2>
+  <div class="grid3">
+    <div><b>Chuyển động nhiệt</b>\(v_{th}\sim10^{7}\) cm/s · hỗn loạn · \(\langle v\rangle=0\)</div>
+    <div><b>Trôi</b>\(\mathcal E\) chồng thêm \(v_d\ll v_{th}\)</div>
+  </div>
+  <figure data-fig="drift"></figure>
+  <div class="eq must"><p class="cap"><span>Vận tốc trôi & độ linh động</span></p>$$v_{dp}=\mu_p\mathcal E,\quad v_{dn}=-\mu_n\mathcal E,\qquad \mu=\frac{e\tau_c}{m_c^{*}}$$</div>
+  <table class="stack">
+    <thead><tr><th>300 K</th><th>μₙ</th><th>μₚ</th></tr></thead>
+    <tbody><tr><td>Si</td><td class="n">1350</td><td class="n">480</td></tr><tr><td>GaAs</td><td class="n">8500</td><td class="n">400</td></tr><tr><td>Ge</td><td class="n">3900</td><td class="n">1900</td></tr></tbody>
+  </table>
+  <div class="eq must"><p class="cap"><span>Mật độ dòng trôi</span></p>$$J_{drf}=e(\mu_nn+\mu_pp)\,\mathcal E$$</div>
+  <details class="ex"><summary>Ví dụ 6.1 <span>GaAs, N<sub>d</sub> = 10¹⁶, 𝓔 = 10 V/cm</span></summary><div class="body">
+    $$p=\frac{n_i^{2}}{n}=3.2\times10^{-4}\ (\text{bỏ}),\qquad J=e\mu_nn\mathcal E=(1.6\times10^{-19})(8500)(10^{16})(10)=\boxed{136\ \text{A/cm}^{2}}$$
+  </div></details>
+
+  <h2>Tán xạ</h2>
+  <div class="grid3">
+    <div><b>Mạng (phonon)</b>$$\mu_L\propto T^{-3/2}$$</div>
+    <div><b>Tạp chất ion hóa</b>$$\mu_I\propto\frac{T^{3/2}}{N_I},\ N_I=N_d^{+}+N_a^{-}$$</div>
+  </div>
+  <figure data-fig="scatter"></figure>
+  <div class="eq must"><p class="cap"><span>Matthiessen — giá trị nhỏ áp đảo</span></p>$$\frac1\mu=\frac1{\mu_L}+\frac1{\mu_I}$$</div>
+  <details class="ex"><summary>Ví dụ 6.2 <span>μ<sub>L</sub> = 1350, μ<sub>I</sub> = 350</span></summary><div class="body">
+    $$\frac1\mu=\frac1{1350}+\frac1{350}\Rightarrow\boxed{\mu\approx278}\qquad (800,450)\Rightarrow\boxed{288}\ \text{cm}^{2}/\text{V}\cdot\text{s}$$
+  </div></details>
+
+  <h2>Độ dẫn & điện trở suất</h2>
+  <div class="eq must"><p class="cap"><span>Ohm vi mô</span></p>$$\sigma=e(\mu_nn+\mu_pp),\qquad \rho=\frac1\sigma,\qquad R=\frac{\rho L}{A}$$</div>
+  <div class="flow"><span>loại n: \(\rho\approx1/(e\mu_nN_d)\)</span><span>thuần: \(\sigma_i=en_i(\mu_n+\mu_p)\)</span></div>
+  <div class="demo" id="d-mob"><header><span class="ic"></span><b>μ và ρ của Si theo pha tạp</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Caughey–Thomas, Si 300 K: \(\mu=\mu_{min}+\dfrac{\mu_{max}-\mu_{min}}{1+(N/N_{ref})^{\alpha}}\).</p>
+    <div class="ctrls">
+      <div class="ctrl"><label>Loại</label><div class="seg" id="mT"><button data-v="n" class="on">n</button><button data-v="p">p</button></div></div>
+      <div class="ctrl"><label>Đồ thị</label><div class="seg" id="mV"><button data-v="rho" class="on">ρ(N)</button><button data-v="mu">μ(N)</button></div></div>
+      <div class="ctrl"><label for="mN">N <output id="mNo"></output></label><input type="range" id="mN" min="13" max="20" step="0.05" value="16"></div>
+    </div>
+    <svg class="plot" id="mP"></svg>
+    <div class="out" id="mOut"></div>
+  </div></div>
+
+  <h2>Bão hòa vận tốc</h2>
+  <div class="flow"><span>\(\mathcal E\gtrsim10^{4}\) V/cm</span><i>⇒</i><span>phát phonon quang</span><i>⇒</i><span>\(v_d\to v_{sat}\approx10^{7}\) cm/s</span><i>·</i><span>GaAs: \(dv/d\mathcal E\lt0\) (Gunn)</span></div>
+  <div class="eq extra"><p class="cap"><span>Mô hình thực nghiệm</span></p>$$v_d=\frac{\mu_0\mathcal E}{\big[1+(\mu_0\mathcal E/v_{sat})^{\beta}\big]^{1/\beta}}$$</div>
+  <div class="demo" id="d-vs"><header><span class="ic"></span><b>Trôi trong điện trường</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Trên: electron chuyển động nhiệt + trôi ngược \(\mathcal E\). Dưới: \(v_d(\mathcal E)\) log–log.</p>
+    <canvas class="strip" id="vsCv" aria-label="Electron trôi trong thanh bán dẫn"></canvas>
+    <div class="ctrls">
+      <div class="ctrl"><label for="vM">μ₀ <output id="vMo"></output></label><input type="range" id="vM" min="100" max="8500" step="50" value="1350"></div>
+      <div class="ctrl"><label for="vS">v<sub>sat</sub> <output id="vSo"></output></label><input type="range" id="vS" min="6" max="7.5" step="0.05" value="7"></div>
+      <div class="ctrl"><label for="vE">𝓔 <output id="vEo"></output></label><input type="range" id="vE" min="1" max="6" step="0.05" value="3"></div>
+      <div class="ctrl"><label>β</label><div class="seg" id="vB"><button data-v="1">1</button><button data-v="2" class="on">2</button></div></div>
+    </div>
+    <svg class="plot" id="vP"></svg>
+    <div class="out" id="vOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 6.3 <span>kênh 45 nm, V<sub>DS</sub> = 0.9 V</span></summary><div class="body">
+    $$\mathcal E=\frac{0.9}{45\times10^{-7}}=2\times10^{5},\quad \mu_0\mathcal E=8\times10^{7}\ (\text{vô lý}),\quad v_d=\frac{8\times10^{7}}{\sqrt{1+8^{2}}}=\boxed{0.99\,v_{sat}}$$
+  </div></details>
+
+  <h2>Dòng khuếch tán</h2>
+  <figure data-fig="diffuse"></figure>
+  <div class="eq must"><p class="cap"><span>Hai dấu ngược nhau</span></p>$$J_{n,dif}=+eD_n\frac{dn}{dx},\qquad J_{p,dif}=-eD_p\frac{dp}{dx}$$</div>
+  <div class="warn"><b>Bẫy đề thi:</b> e⁻ và lỗ cùng khuếch tán về nơi nồng độ thấp, nhưng dòng điện ngược chiều nhau.</div>
+  <details class="ex"><summary>Ví dụ 6.4 <span>n = 10¹⁶e<sup>−x/L</sup>, L = 1 μm, D<sub>n</sub> = 220</span></summary><div class="body">
+    $$J=eD_n\frac{dn}{dx}=-3.52\times10^{3}e^{-x/L}\Rightarrow\boxed{-3520\ (x=0),\ -1295\ (x=L)}\ \text{A/cm}^{2}$$
+  </div></details>
+
+  <h2>Dòng tổng</h2>
+  <div class="eq must"><p class="cap"><span>Trôi + khuếch tán</span></p>$$J=en\mu_n\mathcal E+ep\mu_p\mathcal E+eD_n\frac{dn}{dx}-eD_p\frac{dp}{dx}$$</div>
+
+  <h2>Hệ thức Einstein</h2>
+  <div class="flow"><span>\(N_d(x)\) không đều</span><i>→</i><span>e⁻ khuếch tán đi</span><i>→</i><span>\(\mathcal E\) nội</span><i>→</i><span>\(J_{drf}+J_{dif}=0\)</span></div>
+  <figure data-fig="graded"></figure>
+  <div class="eq must"><p class="cap"><span>Trường nội</span></p>$$\mathcal E_x=-\frac{kT}{e}\,\frac{1}{N_d}\frac{dN_d}{dx}$$</div>
+  <div class="eq must"><p class="cap"><span>Einstein</span></p>$$\frac{D_n}{\mu_n}=\frac{D_p}{\mu_p}=\frac{kT}{e}=0.0259\ \text{V}$$</div>
+  <table class="stack">
+    <thead><tr><th>300 K</th><th>Dₙ (cm²/s)</th><th>Dₚ (cm²/s)</th></tr></thead>
+    <tbody><tr><td>Si</td><td class="n">35</td><td class="n">12.4</td></tr><tr><td>GaAs</td><td class="n">220</td><td class="n">10.4</td></tr><tr><td>Ge</td><td class="n">101</td><td class="n">49.2</td></tr></tbody>
+  </table>
+  <details class="ex"><summary>Ví dụ 6.5 <span>N<sub>d</sub> = 10¹⁷e<sup>−x/L</sup>, L = 0.5 μm</span></summary><div class="body">
+    $$\frac{1}{N_d}\frac{dN_d}{dx}=-\frac1L\ \Rightarrow\ \mathcal E_x=\frac{0.0259}{0.5\times10^{-4}}=\boxed{518\ \text{V/cm}}\ (\text{đều}),\qquad \Delta V_{0\to2\mu\text{m}}=\boxed{-104\ \text{mV}}$$
+  </div></details>
+
+  <h2>Hiệu ứng Hall</h2>
+  <div class="flow"><span>\(\vec F=q\vec v\times\vec B\)</span><i>⇒</i><span>e⁻ và lỗ dồn cùng một mặt</span><i>⇒</i><span>\(V_H\gt0\): p · \(V_H\lt0\): n</span></div>
+  <div class="eq must"><p class="cap"><span>Điện áp Hall</span></p>$$V_H=\frac{I_xB_z}{epd}\ (\text{p}),\qquad V_H=-\frac{I_xB_z}{end}\ (\text{n})$$</div>
+  <div class="eq must"><p class="cap"><span>Độ linh động</span></p>$$\mu_p=\frac{I_xL}{epV_xWd},\qquad \mu_n=\frac{I_xL}{enV_xWd}$$</div>
+  <div class="eq extra"><p class="cap"><span>Hệ số Hall</span></p>$$R_H=\frac{V_Hd}{I_xB_z}=\frac1{ep},\qquad \mu=|R_H|\,\sigma$$</div>
+  <div class="demo" id="d-hall"><header><span class="ic"></span><b>Phép đo Hall</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Đổi dấu \(V_H\) → kết luận đổi loại. B: tesla (1 T = 10⁻⁴ Wb/cm²) · kích thước: cm.</p>
+    <svg class="plot" id="hS" style="height:180px;margin-bottom:12px"></svg>
+    <div class="ctrls" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+      <div class="ctrl"><label for="hI">Iₓ (mA)</label><input type="number" id="hI" value="1" step="0.1"></div>
+      <div class="ctrl"><label for="hB">B<sub>z</sub> (T)</label><input type="number" id="hB" value="0.1" step="0.01"></div>
+      <div class="ctrl"><label for="hVH">V<sub>H</sub> (mV)</label><input type="number" id="hVH" value="1.25" step="0.05"></div>
+      <div class="ctrl"><label for="hVx">Vₓ (V)</label><input type="number" id="hVx" value="12.5" step="0.1"></div>
+      <div class="ctrl"><label for="hd">d (cm)</label><input type="number" id="hd" value="0.001" step="0.0001"></div>
+      <div class="ctrl"><label for="hW">W (cm)</label><input type="number" id="hW" value="0.01" step="0.001"></div>
+      <div class="ctrl"><label for="hL">L (cm)</label><input type="number" id="hL" value="0.1" step="0.01"></div>
+    </div>
+    <div class="out" id="hOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 6.6 <span>Si loại p, V<sub>H</sub> = +1.25 mV</span></summary><div class="body">
+    $$R_H=\frac{(1.25\times10^{-3})(10^{-3})}{(10^{-3})(10^{-5})}=125,\quad p=\frac1{eR_H}=\boxed{5\times10^{16}},\quad \mu_p=\frac{125}{1.25}=\boxed{100\ \text{cm}^{2}/\text{V}\cdot\text{s}}$$
+  </div></details>
+  <h2>Bài tập trong slide, có lời giải</h2>
+  <details class="ex"><summary>Buổi 9, trang 5 <span>tìm pha tạp từ dòng trôi</span></summary><div class="body">
+    $$\text{(1)}\ N_d=\frac{J}{e\mu_n\mathcal E}=\frac{180}{(1.6\times10^{-19})(1250)(150)}=\boxed{6\times10^{15}\ \text{cm}^{-3}}$$
+    $$\text{(2)}\ J=\frac{12\times10^{-3}}{2.5\times10^{-5}}=\boxed{480\ \text{A/cm}^{2}},\qquad N_a=\frac{480}{(1.6\times10^{-19})(400)(200)}=\boxed{3.75\times10^{16}\ \text{cm}^{-3}}$$
+  </div></details>
+  <details class="ex"><summary>Trang 21 <span>n-Si, N<sub>d</sub> = 2×10¹⁶, μ<sub>n</sub> = 1100, 𝓔 = 100 V/cm</span></summary><div class="body">
+    $$\sigma=(1.6\times10^{-19})(2\times10^{16})(1100)=\boxed{3.52\ (\Omega\cdot\text{cm})^{-1}},\quad \rho=\boxed{0.284\ \Omega\cdot\text{cm}},\quad J=\sigma\mathcal E=\boxed{352\ \text{A/cm}^{2}}$$
+    <p>Chiều dài 5 μm là dữ kiện thừa, vì đề đã cho thẳng 𝓔.</p>
+  </div></details>
+  <details class="ex"><summary>Trang 34 <span>p(x) = 5×10¹⁶(1 − x/x₀), x₀ = 2.5 μm, 𝓔 = 15 V/cm</span></summary><div class="body">
+    $$J_{dif}=-eD_p\frac{dp}{dx}=\frac{(1.6\times10^{-19})(12.5)(5\times10^{16})}{2.5\times10^{-4}}=\boxed{+400\ \text{A/cm}^{2}}$$
+    $$\mu_p=\frac{12.5}{0.0259}=483,\quad J_{drf}(0)=e\mu_pp\mathcal E=\boxed{57.9},\qquad J_p(0)=\boxed{458\ \text{A/cm}^{2}}$$
+  </div></details>
+  <details class="ex"><summary>Trang 40 <span>loại p, N<sub>a</sub> = N₀ − ax, N₀ = 5×10¹⁶, a = 4×10²⁰</span></summary><div class="body">
+    $$J_p=0\ \Rightarrow\ \mathcal E_x=+\frac{kT}{e}\frac{1}{N_a}\frac{dN_a}{dx}=-\frac{0.0259\,a}{N_0-ax}\qquad \mathcal E(0)=\boxed{-207\ \text{V/cm}},\quad \mathcal E(1\,\mu\text{m})=\boxed{-1036\ \text{V/cm}}$$
+    <p>Trường hướng về −x, tức về phía pha đậm: lỗ trống khuếch tán đi, để lại ion acceptor âm. Ngược dấu với trường hợp loại n.</p>
+  </div></details>
+  <details class="ex"><summary>Trang 52 <span>GaAs, d = 2 μm, B = 0.05 T, I = 2.5 mA, V<sub>H</sub> = −4.5 mV</span></summary><div class="body">
+    $$n=\frac{I_xB_z}{ed|V_H|}=\frac{(2.5\times10^{-3})(5\times10^{-6})}{(1.6\times10^{-19})(2\times10^{-4})(4.5\times10^{-3})}=\boxed{8.7\times10^{16}\ \text{cm}^{-3}},\qquad R_H=\frac{V_Hd}{I_xB_z}=\boxed{-72\ \text{cm}^{3}/\text{C}}$$
+    <p>Dấu âm: hạt tải đa số là electron.</p>
+  </div></details>
+  <div class="warn"><b>Đính chính slide Buổi 9:</b> trang 29 viết thông lượng hạt \(F=-eD\,dn/dx\); thông lượng hạt không có \(e\), đúng là \(F=-D\,dn/dx\) (trang 30 – 31 viết đúng). Có \(e\) mới là mật độ dòng điện.</div>
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao μ giảm khi pha tạp tăng?</summary><div class="body"><p>Nhiều ion tạp ⇒ tán xạ Coulomb nhiều ⇒ thời gian giữa hai va chạm ngắn lại.</p></div></details><details class="ex"><summary>Vì sao vận tốc trôi bão hòa?</summary><div class="body"><p>Ở trường mạnh hạt tải phát phonon quang, mất năng lượng nhanh ⇒ v<sub>d</sub> không vượt ~10⁷ cm/s.</p></div></details><details class="ex"><summary>Vì sao pha tạp không đều sinh ra điện trường?</summary><div class="body"><p>Hạt tải khuếch tán khỏi vùng đặc, để lại ion tạp cố định ⇒ điện tích không gian ⇒ 𝓔 nội.</p></div></details><details class="ex"><summary>Vì sao khi tính σ thường bỏ hạt thiểu số?</summary><div class="body"><p>Đa số lớn hơn thiểu số nhiều bậc (vd 10¹⁶ so với 10⁴), nên số hạng thiểu số không đáng kể.</p></div></details></div>
+  <div class="quiz" data-q="ch6"></div>
+  <div class="endbox" data-end="ch6"></div>
+</section>
+
+<!-- ============================== CH7 ============================== -->
+<section class="page" id="p-ch7" data-ch="ch7">
+  <div class="crumb">Chương 7 · Buổi 10 · Neamen Ch.6</div>
+  <h1>Hạt tải mất cân bằng</h1>
+  <p class="lede">Sinh → khuếch tán + trôi → tái hợp: gói trong phương trình liên tục.</p>
+  <div class="syms">
+    <div><span class="s">\(\delta n,\ \delta p\)</span><small>hạt tải dư</small></div>
+    <div><span class="s">\(g'\)</span><small>tốc độ sinh · cm⁻³s⁻¹</small></div>
+    <div><span class="s">\(\tau_{n0},\ \tau_{p0}\)</span><small>thời gian sống thiểu số</small></div>
+    <div><span class="s">\(L_p\)</span><small>chiều dài khuếch tán</small></div>
+    <div><span class="s">\(E_{Fn},\ E_{Fp}\)</span><small>chuẩn mức Fermi</small></div>
+    <div><span class="s">\(s\)</span><small>vận tốc tái hợp mặt · cm/s</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(\delta n=g'\tau,\quad \delta n(t)=\delta n(0)e^{-t/\tau}\)</span><small>dừng · ngắt sáng</small></div>
+    <div><span>\(\delta p(x)=\delta p(0)e^{-x/L_p},\quad L_p=\sqrt{D_p\tau_{p0}}\)</span><small>bơm ở mặt</small></div>
+    <div><span>\(E_{Fn}-E_{Fp}=kT\ln(np/n_i^{2})\)</span><small>độ mất cân bằng</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Hạt tải dư</dt><dd>phần vượt nồng độ cân bằng (δn, δp), do ánh sáng hoặc phun hạt tạo ra.</dd></div><div><dt>Thời gian sống τ</dt><dd>thời gian trung bình hạt thiểu số dư tồn tại trước khi tái hợp.</dd></div><div><dt>Bơm mức thấp (LLI)</dt><dd>hạt dư ≪ hạt đa số: nồng độ đa số coi như không đổi, chỉ thiểu số thay đổi.</dd></div><div><dt>Tựa trung hòa</dt><dd>δn ≈ δp mọi nơi, vì chỉ cần lệch nhẹ là điện trường nội kéo lại sau τ<sub>d</sub> ~ ps.</dd></div><div><dt>Chiều dài khuếch tán</dt><dd>quãng đường trung bình hạt thiểu số đi được trước khi tái hợp.</dd></div><div><dt>Chuẩn mức Fermi</dt><dd>hai “mức Fermi” riêng cho electron và lỗ khi mất cân bằng; khoảng cách giữa chúng đo độ mất cân bằng.</dd></div></dl>
+
+  <h2>Sinh & tái hợp</h2>
+  <figure data-fig="genrec"></figure>
+  <div class="flow"><span>cân bằng: \(G=R=\alpha_rn_i^{2}\)</span><i>·</i><span>chiếu \(h\nu\ge E_g\): \(\delta n=\delta p\)</span></div>
+  <div class="eq must"><p class="cap"><span>Mất cân bằng</span></p>$$n=n_0+\delta n,\qquad p=p_0+\delta p,\qquad np\ne n_i^{2}$$</div>
+  <div class="eq extra"><p class="cap"><span>Tái hợp trực tiếp</span></p>$$\frac{dn}{dt}=\alpha_r\big(n_i^{2}-np\big)$$</div>
+  <div class="flow"><span>LLI: \(\delta n\ll p_0\)</span><i>⇒</i><span>tuyến tính</span></div>
+  <div class="eq must"><p class="cap"><span>Ngắt sáng (loại p)</span></p>$$\delta n(t)=\delta n(0)\,e^{-t/\tau_{n0}},\qquad \tau_{n0}=\frac{1}{\alpha_rp_0}$$</div>
+  <div class="eq must"><p class="cap"><span>Tốc độ tái hợp hạt dư</span></p>$$R'=\frac{\delta n}{\tau_{n0}}\ (\text{p}),\qquad R'=\frac{\delta p}{\tau_{p0}}\ (\text{n}),\qquad \text{dừng: }\delta n=g'\tau$$</div>
+  <div class="demo" id="d-tr"><header><span class="ic"></span><b>Bật – tắt ánh sáng</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Si loại p · bật: \(\delta n=g'\tau(1-e^{-t/\tau})\) · tắt: \(\delta n\,e^{-t/\tau}\).</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="trG">g′ <output id="trGo"></output></label><input type="range" id="trG" min="18" max="22" step="0.1" value="20.3"></div>
+      <div class="ctrl"><label for="trT">τ<sub>n0</sub> <output id="trTo"></output></label><input type="range" id="trT" min="0.1" max="5" step="0.05" value="0.5"></div>
+      <div class="ctrl"><label for="trOn">t<sub>on</sub> <output id="trOno"></output></label><input type="range" id="trOn" min="0.2" max="20" step="0.1" value="3"></div>
+      <div class="ctrl"><label for="trNa">N<sub>a</sub> <output id="trNao"></output></label><input type="range" id="trNa" min="14" max="18" step="0.1" value="16.7"></div>
+    </div>
+    <svg class="plot" id="trP"></svg>
+    <div class="out" id="trOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 7.1 <span>N<sub>a</sub> = 5×10¹⁶, g′ = 2×10²⁰, τ = 0.5 μs</span></summary><div class="body">
+    $$n_0=\frac{n_i^{2}}{p_0}=4.5\times10^{3},\quad \delta n=g'\tau=\boxed{10^{14}}\ (\delta n/p_0=0.2\%),\quad t_{10\%}=\tau\ln10=\boxed{1.15\ \mu\text{s}}$$
+  </div></details>
+
+  <h2>SRH & Auger</h2>
+  <div class="eq extra"><p class="cap"><span>Shockley–Read–Hall (qua bẫy \(E_t\))</span></p>$$R=\frac{np-n_i^{2}}{\tau_{p0}(n+n')+\tau_{n0}(p+p')},\qquad n'=n_ie^{(E_t-E_{Fi})/kT}$$</div>
+  <div class="flow"><span>\(\tau=1/(CN_t)\)</span><span>bẫy giữa dải cấm nguy hiểm nhất</span><span>Auger: \(R\propto n^{2}p\)</span></div>
+  <div class="eq extra"><p class="cap"><span>Cơ chế song song</span></p>$$\frac1\tau=\frac1{\tau_{\text{SRH}}}+\frac1{\tau_{\text{rad}}}+\frac1{\tau_{\text{Auger}}}$$</div>
+
+  <h2>Phương trình liên tục</h2>
+  <figure data-fig="conti"></figure>
+  <div class="flow"><span>thay đổi số hạt</span><i>=</i><span>vào − ra</span><i>+</i><span>sinh</span><i>−</i><span>tái hợp</span></div>
+  <div class="eq must"><p class="cap"><span>Liên tục</span></p>$$\frac{\partial p}{\partial t}=-\frac1e\frac{\partial J_p}{\partial x}+g_p-\frac{p}{\tau_{pt}},\qquad \frac{\partial n}{\partial t}=+\frac1e\frac{\partial J_n}{\partial x}+g_n-\frac{n}{\tau_{nt}}$$</div>
+  $$D_p\frac{\partial^{2}\delta p}{\partial x^{2}}-\mu_p\Big(\mathcal E\frac{\partial\delta p}{\partial x}+p\frac{\partial\mathcal E}{\partial x}\Big)+g_p-\frac{p}{\tau_{pt}}=\frac{\partial\delta p}{\partial t}$$
+
+  <h2>Vận chuyển lưỡng cực</h2>
+  <figure data-fig="ambi"></figure>
+  <div class="eq must"><p class="cap"><span>Hồi phục điện môi</span></p>$$\tau_d=\frac{\varepsilon}{\sigma}$$</div>
+  <details class="ex"><summary>Ví dụ 7.2 <span>Si loại n, N<sub>d</sub> = 10¹⁵</span></summary><div class="body">
+    $$\sigma=0.216,\quad \varepsilon=1.035\times10^{-12},\quad \tau_d=\boxed{4.8\ \text{ps}}\ll\tau_p\sim\mu\text{s}\ \Rightarrow\ \delta n\approx\delta p$$
+  </div></details>
+  $$D'\frac{\partial^{2}\delta n}{\partial x^{2}}+\mu'\mathcal E\frac{\partial\delta n}{\partial x}+g-R=\frac{\partial\delta n}{\partial t}$$
+  <div class="eq extra"><p class="cap"><span>Hệ số lưỡng cực</span></p>$$D'=\frac{D_nD_p(n+p)}{D_nn+D_pp},\qquad \mu'=\frac{\mu_n\mu_p(p-n)}{\mu_nn+\mu_pp}$$</div>
+  <div class="flow"><span>LLI, loại n (\(n\gg p\))</span><i>⇒</i><span>\(D'\to D_p,\ \mu'\to-\mu_p\)</span><i>⇒</i><span>hạt thiểu số quyết định</span></div>
+  <div class="eq must"><p class="cap"><span>Khuếch tán hạt thiểu số (loại n)</span></p>$$D_p\frac{\partial^{2}\delta p_n}{\partial x^{2}}-\mu_p\mathcal E\frac{\partial\delta p_n}{\partial x}+g'-\frac{\delta p_n}{\tau_{p0}}=\frac{\partial\delta p_n}{\partial t}$$</div>
+  <table class="stack">
+    <thead><tr><th>Giả thiết</th><th>Bỏ số hạng</th></tr></thead>
+    <tbody><tr><td>dừng</td><td>\(\partial/\partial t=0\)</td></tr><tr><td>đồng đều</td><td>\(\partial/\partial x=0\)</td></tr><tr><td>không trường</td><td>\(\mathcal E=0\)</td></tr><tr><td>không sinh</td><td>\(g'=0\)</td></tr></tbody>
+  </table>
+  <table class="stack use"><thead><tr><th>Công thức</th><th>Dùng được khi</th></tr></thead><tbody><tr><td>\(R'=\delta n/\tau_{n0}\)</td><td>bơm mức thấp: \(\delta n\ll p_0\)</td></tr><tr><td>phương trình khuếch tán hạt thiểu số</td><td>LLI + pha tạp đồng nhất</td></tr><tr><td>\(\delta n\approx\delta p\)</td><td>luôn, sau vài \(\tau_d\) (ps)</td></tr><tr><td>\(\delta p=\delta p(0)e^{-x/L_p}\)</td><td>dừng, \(\mathcal E=0\), \(g'=0\) trong vùng x &gt; 0</td></tr></tbody></table>
+
+  <h2>Bài toán mẫu</h2>
+  <div class="grid3">
+    <div><b>A · sinh đều, ngắt</b>$$\delta p=\delta p(0)e^{-t/\tau_{p0}}$$</div>
+    <div><b>B · bơm ở mặt</b>$$\delta p=\delta p(0)e^{-x/L_p}$$</div>
+    <div><b>C · Haynes–Shockley</b>trôi + khuếch tán + tái hợp</div>
+  </div>
+  <div class="eq must"><p class="cap"><span>Chiều dài khuếch tán</span></p>$$L_p=\sqrt{D_p\tau_{p0}},\qquad L_n=\sqrt{D_n\tau_{n0}},\qquad J_p(0)=\frac{eD_p\,\delta p(0)}{L_p}$$</div>
+  $$\delta p(x,t)=\frac{e^{-t/\tau_{p0}}}{\sqrt{4\pi D_pt}}\exp\!\Big[-\frac{(x-\mu_p\mathcal E_0t)^{2}}{4D_pt}\Big]$$
+  <div class="eq extra"><p class="cap"><span>Haynes–Shockley</span></p>$$\mu_p=\frac{d}{\mathcal E_0t_0},\qquad D_p=\frac{(\mu_p\mathcal E_0)^{2}(\Delta t)^{2}}{16\,t_0}$$</div>
+  <details class="ex"><summary>Ví dụ 7.3 <span>d = 0.40 cm, t₀ = 16 μs, Δt = 3.6 μs, 𝓔₀ = 10 V/cm</span></summary><div class="body">
+    $$\mu_p=\frac{0.40}{(10)(16\times10^{-6})}=\boxed{2500},\qquad D_p=\frac{(2.5\times10^{4})^{2}(3.6\times10^{-6})^{2}}{16(16\times10^{-6})}=\boxed{31.6\ \text{cm}^{2}/\text{s}}$$
+    <p class="vi">Einstein cho 64.8 → hai cách lệch nhau: nên kiểm tra lại số đo.</p>
+  </div></details>
+
+  <div class="demo" id="d-hs"><header><span class="ic"></span><b>Thí nghiệm Haynes – Shockley</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Bơm một xung lỗ trống tại A, trường 𝓔₀ cuốn nó tới B cách 0.4 cm. Gói vừa trôi, vừa loe ra, vừa mất dần vì tái hợp.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label>Mẫu loại n</label><div class="seg" id="hsM"><button data-v="Ge" class="on">Ge</button><button data-v="Si">Si</button></div></div>
+      <div class="ctrl"><label for="hsE">𝓔₀ <output id="hsEo"></output></label><input type="range" id="hsE" min="0" max="40" step="1" value="10"></div>
+      <div class="ctrl"><label for="hsL">τ<sub>p0</sub> <output id="hsLo"></output></label><input type="range" id="hsL" min="2" max="60" step="1" value="30"></div>
+      <div class="ctrl"><label for="hsT">Thời điểm t <output id="hsTo"></output></label><input type="range" id="hsT" min="0.5" max="40" step="0.25" value="14"><button type="button" class="btn" id="hsPlay">Chạy</button></div>
+    </div>
+    <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><svg class="plot" id="hsP"></svg><svg class="plot" id="hsQ"></svg></div>
+    <div class="out" id="hsOut"></div>
+  </div></div>
+
+  <h2>Chuẩn mức Fermi</h2>
+  <div class="eq must"><p class="cap"><span>E<sub>Fn</sub>, E<sub>Fp</sub></span></p>$$n_0+\delta n=n_ie^{(E_{Fn}-E_{Fi})/kT},\qquad p_0+\delta p=n_ie^{(E_{Fi}-E_{Fp})/kT}$$</div>
+  <div class="flow"><span>cân bằng: \(E_{Fn}=E_{Fp}=E_F\)</span><span>\(E_{Fn}-E_{Fp}=kT\ln\frac{np}{n_i^{2}}\)</span></div>
+  <details class="ex"><summary>Ví dụ 7.4 <span>N<sub>d</sub> = 10¹⁶, δ = 10¹⁴</span></summary><div class="body">
+    $$E_{Fn}-E_{Fi}=0.3475\ (\approx E_F),\qquad E_{Fi}-E_{Fp}=0.0259\ln\frac{10^{14}}{1.5\times10^{10}}=0.228,\qquad \boxed{E_{Fn}-E_{Fp}=0.576\ \text{eV}}$$
+  </div></details>
+  <div class="demo" id="d-qf"><header><span class="ic"></span><b>Chuẩn mức Fermi khi chiếu sáng</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Si loại n · δ ↑: \(E_{Fn}\) gần như đứng yên, \(E_{Fp}\) tụt mạnh.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="qNd">N<sub>d</sub> <output id="qNdo"></output></label><input type="range" id="qNd" min="14" max="18" step="0.1" value="16"></div>
+      <div class="ctrl"><label for="qD">δn = δp <output id="qDo"></output></label><input type="range" id="qD" min="8" max="17" step="0.1" value="14"></div>
+    </div>
+    <div class="two"><svg class="plot tall" id="qB"></svg><div class="out" id="qOut" style="margin-top:0"></div></div>
+  </div></div>
+
+  <h2>Hiệu ứng bề mặt</h2>
+  <div class="flow"><span>liên kết treo</span><i>→</i><span>nhiều bẫy</span><i>→</i><span>\(\tau_s\lt\tau\)</span><i>→</i><span>\(\delta p(0)\) thấp</span><i>→</i><span>khuếch tán về mặt</span></div>
+  <div class="eq extra"><p class="cap"><span>Vận tốc tái hợp bề mặt</span></p>$$D_p\frac{d\delta p}{dx}\Big|_{0}=s\,\delta p(0),\qquad s=\frac{D_p}{L_p}\Big[\frac{g'\tau_{p0}}{\delta p(0)}-1\Big]$$</div>
+  <div class="flow"><span>Si trần: \(s\sim10^{4}\text{–}10^{6}\)</span><span>SiO₂ tốt: \(s\approx10\) cm/s</span></div>
+  <details class="ex"><summary>Ví dụ 7.5 <span>τ<sub>khối</sub> = 1 μs, τ<sub>mặt</sub> = 0.1 μs, D<sub>p</sub> = 10</span></summary><div class="body">
+    $$\delta p(0)=10^{14}\cdot\frac{10^{-7}}{10^{-6}}=10^{13},\quad L_p=31.6\ \mu\text{m},\quad s=\frac{10}{31.6\times10^{-4}}(10-1)=\boxed{2.85\times10^{4}\ \text{cm/s}}$$
+  </div></details>
+  <div class="demo" id="d-sf"><header><span class="ic"></span><b>Hạt dư gần bề mặt</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">\(g'=10^{20}\) · \(\delta p(x)=g'\tau\Big[1-\dfrac{sL_p}{D_p+sL_p}e^{-x/L_p}\Big]\).</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="sS">s <output id="sSo"></output></label><input type="range" id="sS" min="0" max="7" step="0.1" value="4.45"></div>
+      <div class="ctrl"><label for="sD">D<sub>p</sub> <output id="sDo"></output></label><input type="range" id="sD" min="1" max="50" step="0.5" value="10"></div>
+      <div class="ctrl"><label for="sT">τ<sub>p0</sub> <output id="sTo"></output></label><input type="range" id="sT" min="0.1" max="10" step="0.1" value="1"></div>
+    </div>
+    <svg class="plot" id="sP"></svg>
+    <div class="out" id="sOut"></div>
+  </div></div>
+  <h2>Bài tập trong slide, có lời giải</h2>
+  <details class="ex"><summary>Buổi 10, trang 10 <span>GaAs loại n, N<sub>d</sub> = 10¹⁶, B<sub>r</sub> = 7.2×10⁻¹⁰, δp = 5×10¹³</span></summary><div class="body">
+    $$p_0=\frac{(1.8\times10^{6})^{2}}{10^{16}}=\boxed{3.24\times10^{-4}\ \text{cm}^{-3}},\qquad \tau_{p0}=\frac{1}{B_rN_d}=\frac{1}{(7.2\times10^{-10})(10^{16})}=\boxed{139\ \text{ns}}$$
+    $$U=\frac{\delta p}{\tau_{p0}}=\frac{5\times10^{13}}{1.39\times10^{-7}}=\boxed{3.6\times10^{20}\ \text{cm}^{-3}\text{s}^{-1}}\qquad(\delta p/n_0=0.5\%:\ \text{đúng LLI})$$
+  </div></details>
+  <details class="ex"><summary>Ví dụ 6.7 <span>n₀ = 10¹⁵, nᵢ = 10¹⁰, δ = 10¹³</span></summary><div class="body">
+    $$E_F-E_{Fi}=0.2982,\qquad E_{Fn}-E_{Fi}=0.0259\ln\frac{1.01\times10^{15}}{10^{10}}=0.2984,\qquad E_{Fi}-E_{Fp}=0.0259\ln\frac{10^{13}}{10^{10}}=\boxed{0.179\ \text{eV}}$$
+  </div></details>
+  <div class="warn"><b>Đính chính slide Buổi 10:</b> trang 21 chép dấu trừ trước \(\mu'\); dạng đúng là \(+\mu'\mathcal E\,\partial(\delta n)/\partial x\) như trang 17. Dấu trừ của loại n tự xuất hiện vì \(\mu'\to-\mu_p\).</div>
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao dưới LLI hạt thiểu số quyết định?</summary><div class="body"><p>Đa số gần như không đổi, còn thiểu số thay đổi nhiều bậc; tốc độ tái hợp tỉ lệ với số hạt thiểu số dư.</p></div></details><details class="ex"><summary><b>Vì sao E<sub>Fn</sub> gần như đứng yên còn E<sub>Fp</sub> tụt mạnh?</b></summary><div class="body"><p>n ≈ n₀ vì δn ≪ n₀, nhưng p tăng từ ~10⁴ lên ~10¹⁴ cm⁻³.</p></div></details><details class="ex"><summary>Vì sao bẫy giữa dải cấm nguy hiểm nhất?</summary><div class="body"><p>n′, p′ nhỏ nhất khi E<sub>t</sub> ≈ E<sub>Fi</sub> ⇒ mẫu số SRH nhỏ nhất ⇒ R lớn nhất.</p></div></details><details class="ex"><summary>Vì sao có thể coi δn ≈ δp?</summary><div class="body"><p>Lệch điện tích bị trung hòa sau τ<sub>d</sub> = ε/σ ~ ps, nhanh hơn thời gian sống ~μs hàng triệu lần.</p></div></details></div>
+  <div class="quiz" data-q="ch7"></div>
+  <div class="endbox" data-end="ch7"></div>
+</section>
+
+<!-- ============================== CH8 ============================== -->
+<section class="page" id="p-ch8" data-ch="ch8">
+  <div class="crumb">Chương 8 · Buổi 11 · Neamen Ch.7</div>
+  <h1>Chuyển tiếp pn</h1>
+  <p class="lede">Ghép p với n → vùng nghèo → rào \(V_{bi}\). Điện áp đổi chiều cao rào và bề rộng \(W\).</p>
+  <div class="syms">
+    <div><span class="s">\(V_{bi}\)</span><small>rào thế nội tại · V</small></div>
+    <div><span class="s">\(x_n,\ x_p\)</span><small>bề rộng nghèo mỗi phía</small></div>
+    <div><span class="s">\(W=x_n+x_p\)</span><small>vùng nghèo · cm</small></div>
+    <div><span class="s">\(V_R\)</span><small>điện áp ngược (&gt; 0)</small></div>
+    <div><span class="s">\(\mathcal E_{max}\)</span><small>trường tại mối nối · V/cm</small></div>
+    <div><span class="s">\(C'\)</span><small>điện dung · F/cm²</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(V_{bi}=V_t\ln\dfrac{N_aN_d}{n_i^{2}}\)</span><small>Si: 0.6 – 0.9 V</small></div>
+    <div><span>\(W=\sqrt{\dfrac{2\varepsilon_s(V_{bi}+V_R)}{e}\cdot\dfrac{N_a+N_d}{N_aN_d}}\)</span><small>∝ √(tổng thế)</small></div>
+    <div><span>\(|\mathcal E_{max}|=\dfrac{2(V_{bi}+V_R)}{W},\qquad C'=\dfrac{\varepsilon_s}{W}\)</span><small>từ W ra hết</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Mối nối luyện kim</dt><dd>mặt x = 0 nơi pha tạp đổi từ p sang n, trong cùng một đơn tinh thể.</dd></div><div><dt>Vùng nghèo</dt><dd>vùng quanh mối nối đã mất hết hạt tải tự do, chỉ còn ion tạp cố định (còn gọi là vùng điện tích không gian).</dd></div><div><dt>Rào thế nội tại</dt><dd>hiệu điện thế giữa hai vùng trung hòa khi cân bằng; giữ không cho hạt đa số tràn qua. Vôn kế không đo được.</dd></div><div><dt>Phân cực ngược</dt><dd>nối (+) vào n: rào cao thêm \(V_R\), vùng nghèo rộng ra, gần như không có dòng.</dd></div><div><dt>Chuyển tiếp một phía</dt><dd>một bên pha tạp ≫ bên kia (p⁺n, n⁺p): vùng nghèo nằm gần hết ở bên pha ít.</dd></div><div><dt>Đánh thủng</dt><dd>\(|\mathcal E_{max}|\) đạt \(\mathcal E_{crit}\) thì dòng ngược tăng vọt.</dd></div></dl>
+
+  <h2>Vùng nghèo hình thành thế nào</h2>
+  <div class="flow"><span>chênh nồng độ</span><i>→</i><span>khuếch tán</span><i>→</i><span>lộ ion \(N_a^-,\ N_d^+\)</span><i>→</i><span>\(\mathcal E\) hướng n → p</span><i>→</i><span>trôi = khuếch tán</span></div>
+  <figure data-fig="pnform"></figure>
+
+  <h2>Rào thế nội tại</h2>
+  <div class="flow"><span>cân bằng ⇒ \(E_F\) phẳng</span><i>⇒</i><span>dải phải cong đúng \(eV_{bi}\)</span><i>⇒</i><span>\(V_{bi}=|\phi_{Fn}|+|\phi_{Fp}|\)</span></div>
+  <div class="eq must"><p class="cap"><span>Rào thế nội tại</span></p>$$V_{bi}=\frac{kT}{e}\ln\Big(\frac{N_aN_d}{n_i^{2}}\Big),\qquad V_t=\frac{kT}{e}=0.0259\ \text{V}$$</div>
+  <details class="ex"><summary>Ví dụ 8.1 <span>Si, N<sub>d</sub> = 10¹⁵, đổi N<sub>a</sub></span></summary><div class="body">
+    $$N_a=2\times10^{17}:\ V_{bi}=0.0259\ln\frac{(2\times10^{17})(10^{15})}{(1.5\times10^{10})^{2}}=\boxed{0.713\ \text{V}}\qquad N_a=10^{16}:\ \boxed{0.635\ \text{V}}$$
+    <p>Pha tạp giảm 20 lần mà \(V_{bi}\) chỉ giảm 0.08 V, vì phụ thuộc theo logarit.</p>
+  </div></details>
+  <figure data-fig="pnbands"></figure>
+
+  <h2>Điện trường và điện thế</h2>
+  <div class="flow"><span>\(\rho\): hằng số</span><i>∫→</i><span>\(\mathcal E\): đường thẳng</span><i>∫→</i><span>\(\phi\): parabol</span></div>
+  <div class="eq extra"><p class="cap"><span>Poisson, \(d\mathcal E/dx=\rho/\varepsilon_s\)</span></p>$$\mathcal E=-\frac{eN_a}{\varepsilon_s}(x+x_p)\ \ (-x_p\le x\le0),\qquad \mathcal E=-\frac{eN_d}{\varepsilon_s}(x_n-x)\ \ (0\le x\le x_n)$$</div>
+  <div class="eq must"><p class="cap"><span>\(\mathcal E\) liên tục tại x = 0 ⇒ trung hòa điện tích</span></p>$$N_a\,x_p=N_d\,x_n$$</div>
+  <div class="eq must"><p class="cap"><span>Bề rộng mỗi phía</span></p>$$x_n=\sqrt{\frac{2\varepsilon_s(V_{bi}+V_R)}{e}\,\frac{N_a}{N_d}\,\frac{1}{N_a+N_d}},\qquad x_p=\sqrt{\frac{2\varepsilon_s(V_{bi}+V_R)}{e}\,\frac{N_d}{N_a}\,\frac{1}{N_a+N_d}}$$</div>
+  <div class="eq must"><p class="cap"><span>Vùng nghèo và trường cực đại</span></p>$$W=\sqrt{\frac{2\varepsilon_s(V_{bi}+V_R)}{e}\Big[\frac{N_a+N_d}{N_aN_d}\Big]},\qquad |\mathcal E_{max}|=\frac{eN_dx_n}{\varepsilon_s}=\frac{2(V_{bi}+V_R)}{W}$$</div>
+  <div class="tip"><b>Mẹo nhớ:</b> \(\mathcal E(x)\) là tam giác đáy \(W\), cao \(\mathcal E_{max}\). Diện tích tam giác = tổng thế, nên \(\tfrac12W\mathcal E_{max}=V_{bi}+V_R\).</div>
+  <details class="ex"><summary>Ví dụ 8.2 <span>Si, N<sub>a</sub> = 10¹⁶, N<sub>d</sub> = 10¹⁵, V<sub>R</sub> = 0 và 5 V</span></summary><div class="body">
+    $$V_R=0:\ W=\sqrt{\frac{2(11.7)(8.85\times10^{-14})(0.635)}{1.6\times10^{-19}}\cdot\frac{1.1\times10^{16}}{10^{31}}}=\boxed{0.951\ \mu\text{m}},\quad x_n=0.864,\ x_p=0.086\ \mu\text{m}$$
+    $$|\mathcal E_{max}|=\frac{2(0.635)}{0.951\times10^{-4}}=\boxed{1.34\times10^{4}\ \text{V/cm}}\qquad V_R=5\ \text{V}:\ W=\boxed{2.83\ \mu\text{m}}$$
+  </div></details>
+
+  <div class="demo" id="d-pn"><header><span class="ic"></span><b>Phòng thí nghiệm chuyển tiếp pn</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Kéo điện áp: vùng nghèo (cam) rộng ra khi ngược, hẹp lại khi thuận. Cho \(N_a\gg N_d\) để thấy nó dồn hết sang phía n.</p>
+    <svg class="plot" id="pnS" style="height:128px;margin-bottom:12px"></svg>
+    <div class="ctrls">
+      <div class="ctrl"><label>Vật liệu</label><div class="seg" id="pnMat"><button data-v="Si" class="on">Si</button><button data-v="GaAs">GaAs</button><button data-v="Ge">Ge</button></div></div>
+      <div class="ctrl"><label>Đồ thị trái</label><div class="seg" id="pnG"><button data-v="E" class="on">𝓔(x)</button><button data-v="r">ρ(x)</button><button data-v="f">φ(x)</button></div></div>
+      <div class="ctrl"><label for="pnNa">N<sub>a</sub> (phía p) <output id="pnNao"></output></label><input type="range" id="pnNa" min="14" max="18.5" step="0.1" value="16"></div>
+      <div class="ctrl"><label for="pnNd">N<sub>d</sub> (phía n) <output id="pnNdo"></output></label><input type="range" id="pnNd" min="14" max="18.5" step="0.1" value="15"></div>
+      <div class="ctrl" style="grid-column:1/-1"><label for="pnV">Điện áp <output id="pnVo"></output></label><input type="range" id="pnV" min="-0.7" max="10" step="0.05" value="0"></div>
+    </div>
+    <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><svg class="plot" id="pnP"></svg><svg class="plot" id="pnB"></svg></div>
+    <div class="out" id="pnOut"></div>
+    <div class="msg" id="pnMsg"></div>
+  </div></div>
+
+  <h2>Điện dung chuyển tiếp</h2>
+  <div class="flow"><span>\(V_R\to V_R+dV_R\)</span><i>⇒</i><span>lộ thêm \(\pm dQ'\) ở hai mép</span><i>⇒</i><span>như tụ phẳng, khoảng cách \(W\)</span></div>
+  <div class="eq must"><p class="cap"><span>Điện dung trên đơn vị diện tích</span></p>$$C'=\frac{dQ'}{dV_R}=\sqrt{\frac{e\varepsilon_sN_aN_d}{2(V_{bi}+V_R)(N_a+N_d)}}=\frac{\varepsilon_s}{W},\qquad C=C'A$$</div>
+  <details class="ex"><summary>Ví dụ 8.3 <span>tiếp ví dụ 8.2, V<sub>R</sub> = 5 V, A = 10⁻⁴ cm²</span></summary><div class="body">
+    $$C'=\frac{(11.7)(8.85\times10^{-14})}{2.83\times10^{-4}}=3.66\times10^{-9}\ \text{F/cm}^{2}\ \Rightarrow\ C=\boxed{0.366\ \text{pF}}$$
+  </div></details>
+
+  <h3>Chuyển tiếp một phía: C–V đo ra pha tạp</h3>
+  <div class="eq must"><p class="cap"><span>p⁺n (\(N_a\gg N_d\)); với n⁺p thay \(N_d\to N_a\)</span></p>$$W\approx x_n\approx\sqrt{\frac{2\varepsilon_s(V_{bi}+V_R)}{eN_d}},\qquad \Big(\frac1{C'}\Big)^{2}=\frac{2(V_{bi}+V_R)}{e\varepsilon_sN_d}$$</div>
+  <div class="flow"><span>vẽ \((1/C')^2\) theo \(V_R\)</span><i>→</i><span>đường thẳng</span><i>→</i><span>cắt trục V tại \(-V_{bi}\)</span><i>·</i><span>độ dốc \(=2/(e\varepsilon_sN_d)\)</span></div>
+  <div class="demo" id="d-cv"><header><span class="ic"></span><b>Thử thách: đọc V<sub>bi</sub> và N<sub>d</sub> từ phép đo C–V</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Chấm là số đo của một mẫu Si p⁺n bí mật (có nhiễu nhỏ). Chỉnh hai thanh trượt cho đường thẳng đi qua các chấm.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="cvV">V<sub>bi</sub> <output id="cvVo"></output></label><input type="range" id="cvV" min="0.4" max="1" step="0.005" value="0.9"></div>
+      <div class="ctrl"><label for="cvN">N<sub>d</sub> <output id="cvNo"></output></label><input type="range" id="cvN" min="15" max="17" step="0.01" value="16.4"></div>
+      <div class="ctrl"><label>Mẫu đo</label><button type="button" class="btn" id="cvNew">Mẫu khác</button> <button type="button" class="btn" id="cvAns">Xem đáp án</button></div>
+    </div>
+    <svg class="plot" id="cvP"></svg>
+    <div class="out" id="cvOut"></div>
+    <div class="msg" id="cvMsg"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 8.4 <span>p⁺n Si: giao điểm 0.725 V, độ dốc 6.15×10¹⁵</span></summary><div class="body">
+    $$N_d=\frac{2}{e\varepsilon_s\cdot\text{dốc}}=\frac{2}{(1.6\times10^{-19})(1.035\times10^{-12})(6.15\times10^{15})}=\boxed{1.96\times10^{15}\ \text{cm}^{-3}}$$
+    $$N_a=\frac{n_i^{2}}{N_d}e^{V_{bi}/V_t}=\boxed{1.64\times10^{17}\ \text{cm}^{-3}}\ \gg N_d\ \Rightarrow\ \text{giả thiết một phía đúng}$$
+  </div></details>
+
+  <h2>Đánh thủng</h2>
+  <figure data-fig="breakdown"></figure>
+  <table class="stack">
+    <thead><tr><th></th><th>Zener</th><th>Thác lũ (avalanche)</th></tr></thead>
+    <tbody>
+      <tr><td>Cơ chế</td><td>xuyên hầm dải – dải</td><td>ion hóa do va chạm, nhân lên</td></tr>
+      <tr><td>Pha tạp</td><td>rất cao cả hai bên (W rất mỏng)</td><td>thấp – vừa</td></tr>
+      <tr><td>Gặp ở</td><td>điện áp đánh thủng thấp</td><td>đa số điốt thông thường</td></tr>
+    </tbody>
+  </table>
+  <div class="eq extra"><p class="cap"><span>Điều kiện thác lũ, hệ số nhân \(M\to\infty\)</span></p>$$1-\frac{1}{M_n}=\int_0^{W}\alpha\,dx\ \to\ \int_0^{W}\alpha\,dx=1$$</div>
+  <div class="eq must"><p class="cap"><span>Điện áp đánh thủng, chuyển tiếp một phía</span></p>$$V_B=\frac{\varepsilon_s\mathcal E_{crit}^{2}}{2eN_B}\qquad N_B:\ \text{pha tạp bên loãng}$$</div>
+  <div class="demo" id="d-bd"><header><span class="ic"></span><b>Điện áp đánh thủng của Si</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Dùng công thức gần đúng của Sze: \(\mathcal E_{crit}\approx\dfrac{4\times10^{5}}{1-\frac13\log_{10}(N_B/10^{16})}\) V/cm.</p>
+    <div class="ctrls"><div class="ctrl"><label for="bdN">N<sub>B</sub> <output id="bdNo"></output></label><input type="range" id="bdN" min="14" max="18" step="0.05" value="15.6"></div></div>
+    <svg class="plot" id="bdP"></svg>
+    <div class="out" id="bdOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 8.5 <span>thiết kế n⁺p Si có V<sub>B</sub> = 100 V</span></summary><div class="body">
+    <p>Đọc đồ thị: \(N_B\approx4\times10^{15}\), \(\mathcal E_{crit}\approx3.7\times10^{5}\) V/cm. Kiểm tra lại:</p>
+    $$V_B=\frac{(1.035\times10^{-12})(3.7\times10^{5})^{2}}{2(1.6\times10^{-19})(4\times10^{15})}=\boxed{110\ \text{V}}\approx100\ \text{V}$$
+  </div></details>
+
+  <h2>Pha tạp không đều</h2>
+  <figure data-fig="profiles"></figure>
+  <div class="eq extra"><p class="cap"><span>Tuyến tính, \(\rho=eax\)</span></p>$$\mathcal E=\frac{ea}{2\varepsilon_s}(x^{2}-x_0^{2}),\qquad x_0=\Big[\frac{3\varepsilon_s}{2ea}(V_{bi}+V_R)\Big]^{1/3},\qquad V_{bi}=V_t\ln\Big(\frac{ax_0}{n_i}\Big)^{2}$$</div>
+  <div class="eq extra"><p class="cap"><span>Tổng quát \(N=Bx^{m}\)</span></p>$$C'=\Big[\frac{eB\varepsilon_s^{\,m+1}}{(m+2)(V_{bi}+V_R)}\Big]^{1/(m+2)}\qquad f_r=\frac{1}{2\pi\sqrt{LC}}\propto V_R\ \text{ khi }\ m=-\tfrac32$$</div>
+  <div class="demo" id="d-var"><header><span class="ic"></span><b>Varactor: dò đài bằng điện áp</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">\(V=V_{bi}+V_R\), lấy mốc tại 1 V. Kéo m về −1.5: đường tần số cộng hưởng thành đường thẳng.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="vaM">m <output id="vaMo"></output></label><input type="range" id="vaM" min="-1.5" max="2" step="0.05" value="0"></div>
+      <div class="ctrl"><label for="vaV">V<sub>bi</sub> + V<sub>R</sub> <output id="vaVo"></output></label><input type="range" id="vaV" min="1" max="10" step="0.1" value="4"></div>
+    </div>
+    <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><svg class="plot" id="vaC" style="height:230px"></svg><svg class="plot" id="vaF" style="height:230px"></svg></div>
+    <div class="out" id="vaOut"></div>
+  </div></div>
+
+  <h2>Dùng công thức nào khi nào</h2>
+  <table class="stack use"><thead><tr><th>Công thức</th><th>Dùng được khi</th></tr></thead><tbody><tr><td>\(V_{bi}=V_t\ln(N_aN_d/n_i^2)\)</td><td>hai bên không suy biến, ion hóa hoàn toàn</td></tr><tr><td>\(W,\ x_n,\ x_p\) dạng căn</td><td>pha tạp đều, mối nối nhảy bậc</td></tr><tr><td>\(W\approx x_n\)</td><td>\(N_a\gg N_d\) (từ khoảng 10 lần trở lên)</td></tr><tr><td>thay \(V_R\to-V_a\)</td><td>phân cực thuận, \(V_a\lt V_{bi}\)</td></tr><tr><td>bỏ \(V_{bi}\)</td><td>chỉ khi \(V_R\gg V_{bi}\) (bài đánh thủng)</td></tr></tbody></table>
+
+  <h2>Bài tập trong slide, có lời giải</h2>
+  <details class="ex"><summary>Ex 7.2 – 7.3 <span>Si, N<sub>a</sub> = 5×10¹⁵, N<sub>d</sub> = 5×10¹⁶; V<sub>R</sub> = 0, 4, 8 V</span></summary><div class="body">
+    $$V_{bi}=0.0259\ln\frac{(5\times10^{15})(5\times10^{16})}{(1.5\times10^{10})^{2}}=0.718\ \text{V},\qquad x_p=10\,x_n\ \ (N_ax_p=N_dx_n)$$
+    <table><thead><tr><th>V<sub>R</sub></th><th>x<sub>n</sub> (μm)</th><th>x<sub>p</sub> (μm)</th><th>W (μm)</th></tr></thead><tbody><tr><td>0</td><td class="n">0.0411</td><td class="n">0.411</td><td class="n">0.452</td></tr><tr><td>4 V</td><td class="n">0.1054</td><td class="n">1.054</td><td class="n">1.159</td></tr><tr><td>8 V</td><td class="n">0.1432</td><td class="n">1.432</td><td class="n">1.576</td></tr></tbody></table>
+    <p>Ở \(V_R=0\): \(|\mathcal E_{max}|=2V_{bi}/W=3.18\times10^{4}\) V/cm.</p>
+  </div></details>
+  <details class="ex"><summary>Ví dụ 7.4 <span>N<sub>a</sub> = 2×10¹⁷, |𝓔<sub>max</sub>| = 2.5×10⁵ tại V<sub>R</sub> = 25 V, tìm N<sub>d</sub></span></summary><div class="body">
+    $$|\mathcal E_{max}|^{2}\approx\frac{2eV_R}{\varepsilon_s}\cdot\frac{N_aN_d}{N_a+N_d}\ \Rightarrow\ \frac{N_aN_d}{N_a+N_d}=\frac{(2.5\times10^{5})^{2}(1.035\times10^{-12})}{2(1.6\times10^{-19})(25)}=8.09\times10^{15}$$
+    $$N_d=\frac{8.09\times10^{15}}{1-8.09\times10^{15}/2\times10^{17}}=\boxed{8.43\times10^{15}\ \text{cm}^{-3}}$$
+  </div></details>
+  <details class="ex"><summary>Ex 7.4 <span>GaAs, N<sub>d</sub> = 5×10¹⁵, N<sub>a</sub> = 3×10¹⁶, |𝓔<sub>max</sub>| ≤ 7.2×10⁴, tìm V<sub>R</sub></span></summary><div class="body">
+    $$V_{bi}=0.0259\ln\frac{1.5\times10^{32}}{(1.8\times10^{6})^{2}}=1.173\ \text{V},\qquad V_{bi}+V_R=\frac{\varepsilon_s\mathcal E^{2}}{2e}\cdot\frac{N_a+N_d}{N_aN_d}=4.38\ \text{V}\ \Rightarrow\ \boxed{V_R=3.21\ \text{V}}$$
+  </div></details>
+  <details class="ex"><summary>Ex 7.6 <span>n⁺p Si, C = 0.105 pF tại 3 V, V<sub>bi</sub> = 0.765 V, A = 10⁻⁵ cm²</span></summary><div class="body">
+    $$C'=1.05\times10^{-8}\ \text{F/cm}^{2},\qquad N_a=\frac{2C'^{2}(V_{bi}+V_R)}{e\varepsilon_s}=\boxed{5.01\times10^{15}},\qquad N_d=\frac{n_i^{2}}{N_a}e^{V_{bi}/V_t}=\boxed{3.02\times10^{17}\ \text{cm}^{-3}}$$
+  </div></details>
+  <details class="ex"><summary>TYU 7.4 <span>Si, N<sub>d</sub> = 3×10¹⁶, N<sub>a</sub> = 8×10¹⁵, A = 5×10⁻⁵ cm²</span></summary><div class="body">
+    $$V_{bi}=0.717\ \text{V},\qquad C(2\,\text{V})=\boxed{0.694\ \text{pF}},\qquad C(5\,\text{V})=\boxed{0.478\ \text{pF}}$$
+    <p>Kiểm tra nhanh: \(C\propto(V_{bi}+V_R)^{-1/2}\), tỉ số \(\sqrt{2.717/5.717}=0.689\) ✓.</p>
+  </div></details>
+
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao vùng nghèo ăn sâu vào bên pha tạp ít?</summary><div class="body"><p>Hai bên phải lộ cùng một lượng điện tích. Bên pha tạp ít có ít ion trên mỗi cm³ nên phải lấy bề dày lớn hơn: \(x_n/x_p=N_a/N_d\).</p></div></details><details class="ex"><summary>Vì sao có điện trường rất lớn mà không có dòng khi cân bằng?</summary><div class="body"><p>Dòng trôi do trường triệt tiêu đúng dòng khuếch tán, và triệt tiêu riêng cho từng loại hạt.</p></div></details><details class="ex"><summary>Vì sao phân cực ngược mạnh hơn thì điện dung nhỏ đi?</summary><div class="body"><p>Hai lớp điện tích biên \(\pm dQ'\) bị đẩy ra xa nhau (W tăng), giống như kéo hai bản tụ ra xa.</p></div></details><details class="ex"><summary>Vì sao muốn chịu điện áp cao phải pha tạp loãng?</summary><div class="body"><p>Pha loãng thì W lớn, cùng điện áp nhưng trường nhỏ hơn, nên tới \(\mathcal E_{crit}\) muộn hơn: \(V_B\propto1/N_B\).</p></div></details><details class="ex"><summary>Zener khác thác lũ ở đâu?</summary><div class="body"><p>Zener: electron xuyên hầm qua rào rất mỏng, không cần va chạm. Thác lũ: hạt tăng tốc trong vùng nghèo đủ rộng rồi đập ra cặp mới, nhân lên liên tiếp.</p></div></details></div>
+  <div class="quiz" data-q="ch8"></div>
+  <div class="endbox" data-end="ch8"></div>
+</section>
+
+<!-- ============================== CH9 ============================== -->
+<section class="page" id="p-ch9" data-ch="ch9">
+  <div class="crumb">Chương 9 · Buổi 12 · Neamen Ch.8</div>
+  <h1>Điốt chuyển tiếp pn</h1>
+  <p class="lede">Hạ rào → phun hạt thiểu số → khuếch tán → dòng tăng theo \(e^{V_a/V_t}\).</p>
+  <div class="syms">
+    <div><span class="s">\(V_a\)</span><small>điện áp thuận (&gt; 0)</small></div>
+    <div><span class="s">\(n_{p0},\ p_{n0}\)</span><small>thiểu số lúc cân bằng</small></div>
+    <div><span class="s">\(L_n,\ L_p\)</span><small>chiều dài khuếch tán</small></div>
+    <div><span class="s">\(J_s\)</span><small>dòng bão hòa ngược · A/cm²</small></div>
+    <div><span class="s">\(n\)</span><small>hệ số lý tưởng, 1 – 2</small></div>
+    <div><span class="s">\(r_d,\ C_d\)</span><small>điện trở, điện dung khuếch tán</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(p_n(x_n)=p_{n0}e^{V_a/V_t}\)</span><small>điều kiện biên</small></div>
+    <div><span>\(J=J_s\big[e^{V_a/V_t}-1\big],\quad J_s=\dfrac{eD_pp_{n0}}{L_p}+\dfrac{eD_nn_{p0}}{L_n}\)</span><small>điốt lý tưởng</small></div>
+    <div><span>\(r_d=\dfrac{V_t}{I_{DQ}},\quad C_d=\dfrac{I_{p0}\tau_{p0}+I_{n0}\tau_{n0}}{2V_t}\)</span><small>tín hiệu nhỏ</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Phun hạt tải</dt><dd>rào thấp đi, hạt đa số tràn qua mối nối và trở thành hạt thiểu số dư ở bên kia.</dd></div><div><dt>Dòng bão hòa ngược</dt><dd>dòng nhỏ và gần như không đổi khi phân cực ngược, do hạt thiểu số bị trường cuốn qua.</dd></div><div><dt>Hệ số lý tưởng n</dt><dd>cho biết cơ chế nào chiếm ưu thế: n = 1 là khuếch tán, n = 2 là tái hợp trong vùng nghèo.</dd></div><div><dt>Điốt dài / ngắn</dt><dd>vùng trung hòa dài / ngắn hơn hẳn chiều dài khuếch tán.</dd></div><div><dt>Điện trở khuếch tán</dt><dd>nghịch đảo độ dốc I–V tại điểm làm việc Q; khác hẳn điện trở một chiều \(V/I\).</dd></div><div><dt>Điện dung khuếch tán</dt><dd>do lượng hạt thiểu số tích trữ trong vùng trung hòa thay đổi theo điện áp.</dd></div></dl>
+
+  <h2>Ba trạng thái phân cực</h2>
+  <table class="stack">
+    <thead><tr><th></th><th>Rào</th><th>W</th><th>Dòng</th></tr></thead>
+    <tbody>
+      <tr><td>Cân bằng</td><td>\(V_{bi}\)</td><td>\(W_0\)</td><td>0 (trôi = khuếch tán)</td></tr>
+      <tr><td>Ngược \(V_R\)</td><td>\(V_{bi}+V_R\)</td><td>tăng</td><td>rất nhỏ, do hạt thiểu số</td></tr>
+      <tr><td>Thuận \(V_a\)</td><td>\(V_{bi}-V_a\)</td><td>giảm</td><td>tăng theo hàm mũ</td></tr>
+    </tbody>
+  </table>
+  <figure data-fig="inject"></figure>
+  <div class="note"><b>Giả thiết điốt lý tưởng:</b> mối nối nhảy bậc · ngoài vùng nghèo trung hòa · Boltzmann · ion hóa hoàn toàn · bơm mức thấp · không sinh, không tái hợp trong vùng nghèo.</div>
+
+  <h2>Điều kiện biên</h2>
+  <div class="flow"><span>\(n_{p0}=n_{n0}e^{-V_{bi}/V_t}\)</span><i>→</i><span>thay \(V_{bi}\to V_{bi}-V_a\)</span></div>
+  <div class="eq must"><p class="cap"><span>Tại hai mép vùng nghèo</span></p>$$n_p(-x_p)=n_{p0}\,e^{V_a/V_t},\qquad p_n(x_n)=p_{n0}\,e^{V_a/V_t}\qquad\Big(n_{p0}=\frac{n_i^{2}}{N_a},\ p_{n0}=\frac{n_i^{2}}{N_d}\Big)$$</div>
+  <div class="flow"><span>+60 mV ở 300 K</span><i>⇒</i><span>nồng độ biên × 10</span><i>⇒</i><span>dòng × 10</span></div>
+  <details class="ex"><summary>Ví dụ 9.1 <span>Si, N<sub>d</sub> = 10¹⁶, V<sub>a</sub> = 0.60 V</span></summary><div class="body">
+    $$p_{n0}=\frac{(1.5\times10^{10})^{2}}{10^{16}}=2.25\times10^{4},\qquad p_n(x_n)=2.25\times10^{4}\,e^{0.60/0.0259}=\boxed{2.59\times10^{14}\ \text{cm}^{-3}}$$
+    <p>Tăng 10 bậc, nhưng vẫn ≪ \(N_d=10^{16}\): bơm mức thấp còn đúng.</p>
+  </div></details>
+
+  <h2>Phân bố hạt thiểu số</h2>
+  <div class="flow"><span>dừng, \(\mathcal E\approx0\), \(g'=0\)</span><i>⇒</i><span>\(\dfrac{d^{2}\delta p_n}{dx^{2}}-\dfrac{\delta p_n}{L_p^{2}}=0\)</span><i>⇒</i><span>nghiệm mũ, tắt ở xa</span></div>
+  <div class="eq must"><p class="cap"><span>Điốt dài</span></p>$$\delta p_n(x)=p_{n0}\big[e^{V_a/V_t}-1\big]e^{(x_n-x)/L_p},\qquad \delta n_p(x)=n_{p0}\big[e^{V_a/V_t}-1\big]e^{(x_p+x)/L_n}$$</div>
+
+  <h2>Phương trình điốt lý tưởng</h2>
+  <div class="flow"><span>\(J_p(x_n)=-eD_p\,\dfrac{dp_n}{dx}\Big|_{x_n}\)</span><i>+</i><span>\(J_n(-x_p)=eD_n\,\dfrac{dn_p}{dx}\Big|_{-x_p}\)</span></div>
+  <div class="eq must"><p class="cap"><span>Dòng tổng</span></p>$$J=J_s\Big[\exp\Big(\frac{V_a}{V_t}\Big)-1\Big],\qquad J_s=\frac{eD_pp_{n0}}{L_p}+\frac{eD_nn_{p0}}{L_n}$$</div>
+  <div class="eq extra"><p class="cap"><span>Dạng tiện tính</span></p>$$J_s=en_i^{2}\Big[\frac1{N_a}\sqrt{\frac{D_n}{\tau_{n0}}}+\frac1{N_d}\sqrt{\frac{D_p}{\tau_{p0}}}\Big]$$</div>
+  <details class="ex"><summary>Ví dụ 9.2 <span>Si, N<sub>a</sub> = N<sub>d</sub> = 10¹⁶, D<sub>n</sub> = 25, D<sub>p</sub> = 10, τ = 5×10⁻⁷ s</span></summary><div class="body">
+    $$J_s=(1.6\times10^{-19})(1.5\times10^{10})^{2}\Big[\frac{7071}{10^{16}}+\frac{4472}{10^{16}}\Big]=\boxed{4.16\times10^{-11}\ \text{A/cm}^{2}}$$
+    $$V_a=0.65\ \text{V}:\ J=4.16\times10^{-11}e^{0.65/0.0259}=\boxed{3.3\ \text{A/cm}^{2}}$$
+  </div></details>
+  <div class="demo" id="d-mc"><header><span class="ic"></span><b>Hạt thiểu số và dòng thành phần</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Trái: nồng độ thiểu số hai bên. Phải: dòng electron (xanh) + lỗ trống (đỏ) = hằng số. Vùng nghèo được thu gọn về x = 0.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="mcV">V<sub>a</sub> <output id="mcVo"></output></label><input type="range" id="mcV" min="-0.2" max="0.75" step="0.005" value="0.6"></div>
+      <div class="ctrl"><label for="mcA">N<sub>a</sub> <output id="mcAo"></output></label><input type="range" id="mcA" min="15" max="18" step="0.05" value="16.5"></div>
+      <div class="ctrl"><label for="mcD">N<sub>d</sub> <output id="mcDo"></output></label><input type="range" id="mcD" min="15" max="18" step="0.05" value="16"></div>
+      <div class="ctrl"><label for="mcT">τ<sub>n0</sub> = τ<sub>p0</sub> <output id="mcTo"></output></label><input type="range" id="mcT" min="-8" max="-5" step="0.05" value="-6.3"></div>
+      <div class="ctrl"><label>Thang nồng độ</label><div class="seg" id="mcS"><button data-v="lin" class="on">Tuyến tính</button><button data-v="log">Log</button></div></div>
+    </div>
+    <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><svg class="plot" id="mcP"></svg><svg class="plot" id="mcJ"></svg></div>
+    <div class="out" id="mcOut"></div>
+    <div class="msg" id="mcMsg"></div>
+  </div></div>
+  <div class="tip"><b>Điểm mấu chốt:</b> dòng thiểu số không biến mất. Hạt thiểu số tái hợp với hạt đa số chạy tới từ tiếp xúc, nên dòng thiểu số chuyển dần thành dòng đa số, còn tổng giữ nguyên.</div>
+
+  <h2>Điốt ngắn</h2>
+  <figure data-fig="longshort"></figure>
+  <div class="eq extra"><p class="cap"><span>\(W_n\ll L_p\): thay \(L_p\to W_n\)</span></p>$$\delta p_n(x)=p_{n0}\big[e^{V_a/V_t}-1\big]\frac{x_n+W_n-x}{W_n},\qquad J_p=\frac{eD_pp_{n0}}{W_n}\big[e^{V_a/V_t}-1\big]$$</div>
+
+  <h2>Nhiệt độ</h2>
+  <div class="flow"><span>\(I_s\propto n_i^{2}\propto T^{3}e^{-E_g/kT}\)</span><i>⇒</i><span>Si: +10 °C → \(I_s\) × ~4</span><i>⇒</i><span>giữ dòng: \(V_a\) giảm ~2 mV/°C</span></div>
+
+  <h2>Dòng sinh và dòng tái hợp</h2>
+  <figure data-fig="scr"></figure>
+  <div class="eq must"><p class="cap"><span>Phân cực ngược: thêm dòng sinh</span></p>$$J_{gen}=\frac{en_iW}{2\tau_0},\qquad \tau_0=\frac{\tau_{p0}+\tau_{n0}}2,\qquad J_R=J_s+J_{gen}$$</div>
+  <div class="eq must"><p class="cap"><span>Phân cực thuận: thêm dòng tái hợp</span></p>$$J_{rec}=\frac{eWn_i}{2\tau_0}\,e^{V_a/2V_t},\qquad I=I_s\Big[\exp\Big(\frac{V_a}{nV_t}\Big)-1\Big],\ \ 1\le n\le2$$</div>
+  <details class="ex"><summary>Ví dụ 9.3 <span>điốt của ví dụ 9.2 tại V<sub>R</sub> = 5 V</span></summary><div class="body">
+    $$V_{bi}=0.695\ \text{V},\ W=1.21\ \mu\text{m}\ \Rightarrow\ J_{gen}=\frac{(1.6\times10^{-19})(1.5\times10^{10})(1.21\times10^{-4})}{2(5\times10^{-7})}=\boxed{2.9\times10^{-7}\ \text{A/cm}^{2}}$$
+    <p>Lớn gấp ~7000 lần \(J_s\). Vì \(J_{gen}\propto W\propto\sqrt{V_{bi}+V_R}\), dòng ngược thật không bão hòa hẳn.</p>
+  </div></details>
+
+  <h3>Bơm mức cao</h3>
+  <div class="eq extra"><p class="cap"><span>\(\delta n\approx\delta p\) vượt hạt đa số</span></p>$$np=n_i^{2}e^{V_a/V_t}\ \Rightarrow\ \delta n\approx\delta p\approx n_ie^{V_a/2V_t}\ \Rightarrow\ I\propto e^{V_a/2V_t}$$</div>
+  <table class="stack">
+    <thead><tr><th>Vùng thuận</th><th>Cơ chế</th><th>I tỉ lệ</th><th>Độ dốc (log)</th></tr></thead>
+    <tbody>
+      <tr><td>Điện áp thấp</td><td>tái hợp trong vùng nghèo</td><td>\(e^{V/2V_t}\)</td><td>120 mV/bậc</td></tr>
+      <tr><td>Trung bình</td><td>khuếch tán (lý tưởng)</td><td>\(e^{V/V_t}\)</td><td>60 mV/bậc</td></tr>
+      <tr><td>Cao</td><td>bơm mức cao, điện trở nối tiếp</td><td>\(e^{V/2V_t}\), rồi gần tuyến tính</td><td>thoải dần</td></tr>
+    </tbody>
+  </table>
+  <div class="demo" id="d-iv"><header><span class="ic"></span><b>Đặc tuyến I–V của điốt thật</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Si, \(N_a=N_d=10^{16}\), A = 10⁻³ cm². Xanh lá: khuếch tán. Nét đứt: tái hợp. Nét đậm: tổng. Tăng \(r_s\) hoặc giảm τ để thấy ba vùng tách ra.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="ivV">Điểm Q: V <output id="ivVo"></output></label><input type="range" id="ivV" min="0.05" max="1" step="0.005" value="0.55"></div>
+      <div class="ctrl"><label for="ivT">T <output id="ivTo"></output></label><input type="range" id="ivT" min="250" max="400" step="5" value="300"></div>
+      <div class="ctrl"><label for="ivL">τ₀ <output id="ivLo"></output></label><input type="range" id="ivL" min="-9" max="-5" step="0.05" value="-7"></div>
+      <div class="ctrl"><label for="ivR">r<sub>s</sub> <output id="ivRo"></output></label><input type="range" id="ivR" min="0" max="50" step="0.5" value="5"></div>
+      <div class="ctrl"><label>Thang dòng</label><div class="seg" id="ivS"><button data-v="log" class="on">Log</button><button data-v="lin">Tuyến tính</button></div></div>
+    </div>
+    <svg class="plot tall" id="ivP"></svg>
+    <div class="out" id="ivOut"></div>
+    <div class="msg" id="ivMsg"></div>
+  </div></div>
+
+  <h2>Mô hình tín hiệu nhỏ</h2>
+  <div class="flow"><span>\(v_D=V_0+v_d(t)\)</span><i>→</i><span>\(v_d\ll V_t\)</span><i>→</i><span>thay đường cong bằng tiếp tuyến tại Q</span></div>
+  <div class="eq must"><p class="cap"><span>Điện trở khuếch tán</span></p>$$g_d=\frac{dI_D}{dV_a}\Big|_{Q}=\frac{I_{DQ}}{nV_t},\qquad r_d=\frac1{g_d}=\frac{nV_t}{I_{DQ}}\ \ \big(1\ \text{mA}\to25.9\ \Omega\big)$$</div>
+  <div class="eq must"><p class="cap"><span>Điện dung khuếch tán</span></p>$$C_d=\frac{1}{2V_t}\big(I_{p0}\tau_{p0}+I_{n0}\tau_{n0}\big)$$</div>
+  <figure data-fig="cdeq"></figure>
+  <div class="eq extra"><p class="cap"><span>Dẫn nạp và điện áp ngoài</span></p>$$Y=g_d+j\omega C_d,\qquad V_{app}=V_a+Ir_s$$</div>
+  <details class="ex"><summary>Ví dụ 9.4 <span>p⁺n, I<sub>DQ</sub> = 1 mA, τ<sub>p0</sub> = 5×10⁻⁷ s</span></summary><div class="body">
+    $$r_d=\frac{0.0259}{10^{-3}}=\boxed{25.9\ \Omega},\qquad C_d\approx\frac{I_{p0}\tau_{p0}}{2V_t}=\frac{(10^{-3})(5\times10^{-7})}{0.0518}=\boxed{9.65\ \text{nF}}$$
+    <p>So với \(C_j\) cỡ pF: khi phân cực thuận \(C_d\) áp đảo.</p>
+  </div></details>
+  <div class="demo" id="d-ss"><header><span class="ic"></span><b>Tiếp tuyến tại điểm Q</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Điốt p⁺n. Đổi dòng phân cực: \(r_d\) và \(C_d\) đổi ngược chiều nhau, nên tần số cắt gần như đứng yên.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="ssI">I<sub>DQ</sub> <output id="ssIo"></output></label><input type="range" id="ssI" min="-2" max="1" step="0.02" value="0"></div>
+      <div class="ctrl"><label for="ssT">τ<sub>p0</sub> <output id="ssTo"></output></label><input type="range" id="ssT" min="-9" max="-5" step="0.05" value="-6.3"></div>
+      <div class="ctrl"><label for="ssF">Tần số f <output id="ssFo"></output></label><input type="range" id="ssF" min="3" max="10" step="0.05" value="5"></div>
+    </div>
+    <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><svg class="plot" id="ssP"></svg><svg class="plot" id="ssZ"></svg></div>
+    <div class="out" id="ssOut"></div>
+  </div></div>
+
+  <div class="warn"><b>Đính chính slide Buổi 12:</b> trang 16, tiêu đề thứ hai phải là “dòng khuếch tán <b>electron</b>”; trang 12, miền của phương trình electron là \(x\lt-x_p\); trang 34, công thức thứ hai là giá trị của \(C_d\), không phải \(g_d\).</div>
+
+  <h2>Trả lời câu hỏi ôn tập trong slide</h2>
+  <p class="vi">Câu 2 và 4 nằm ở mục Điều kiện biên và khung “Giả thiết điốt lý tưởng”; câu 10 là hình mạch tương đương ở trên.</p>
+  <div class="whys"><details class="ex"><summary>1. Phân cực thuận làm rào thay đổi thế nào?</summary><div class="body"><p>Rào giảm từ \(eV_{bi}\) xuống \(e(V_{bi}-V_a)\); trường và vùng nghèo cùng nhỏ lại, khuếch tán thắng trôi.</p></div></details><details class="ex"><summary>3. Vì sao nồng độ hạt dư giảm khi ra xa mối nối?</summary><div class="body"><p>Hạt thiểu số tái hợp dần với hạt đa số trên đường khuếch tán; quãng đường đặc trưng là \(L=\sqrt{D\tau}\).</p></div></details><details class="ex"><summary>5. Dòng sinh khác dòng tái hợp ở đâu?</summary><div class="body"><p>Ngược: \(np\ll n_i^{2}\) nên bẫy sinh cặp, trường cuốn đi, thành \(J_{gen}\). Thuận: \(np\gg n_i^{2}\) nên một phần hạt tái hợp ngay trong vùng nghèo, phải bù thêm dòng \(J_{rec}\).</p></div></details><details class="ex"><summary>6. n = 1 và n = 2 ứng với cơ chế nào?</summary><div class="body"><p>n = 1: khuếch tán trong vùng trung hòa. n = 2: tái hợp trong vùng nghèo (điện áp thấp) hoặc bơm mức cao (điện áp cao).</p></div></details><details class="ex"><summary>7. Khi nào bơm mức thấp hết đúng?</summary><div class="body"><p>Khi nồng độ hạt phun vào xấp xỉ nồng độ pha tạp của bên đó. Bên pha loãng vi phạm trước.</p></div></details><details class="ex"><summary>8. Điện trở một chiều khác điện trở tín hiệu nhỏ thế nào?</summary><div class="body"><p>Tại 0.65 V, 1 mA: \(V/I=650\ \Omega\) còn \(r_d=25.9\ \Omega\). Một cái là đường nối về gốc, một cái là tiếp tuyến.</p></div></details><details class="ex"><summary>9. Nguồn gốc vật lý của điện dung khuếch tán?</summary><div class="body"><p>Đổi \(V_a\) thì tích phân \(\int\delta p\,dx\) trong vùng trung hòa phải đổi theo, tức là nạp hoặc xả một lượng điện tích \(\Delta Q\).</p></div></details></div>
+  <div class="quiz" data-q="ch9"></div>
+  <div class="endbox" data-end="ch9"></div>
+</section>
+
+<!-- ============================== CH10 ============================== -->
+<section class="page" id="p-ch10" data-ch="ch10">
+  <div class="crumb">Chương 10 · Buổi 13 · Neamen Ch.9</div>
+  <h1>Tiếp xúc kim loại – bán dẫn &amp; dị thể</h1>
+  <p class="lede">So sánh \(\phi_m\) với \(\phi_s\) → chỉnh lưu (Schottky) hay Ohm. Ghép hai bán dẫn khác nhau → bậc dải và khí electron hai chiều.</p>
+  <div class="syms">
+    <div><span class="s">\(\phi_m,\ \phi_s\)</span><small>công thoát · V</small></div>
+    <div><span class="s">\(\chi\)</span><small>ái lực điện tử · V</small></div>
+    <div><span class="s">\(\phi_{B0},\ \phi_{Bn}\)</span><small>rào lý tưởng, rào thực</small></div>
+    <div><span class="s">\(\phi_n\)</span><small>(E<sub>c</sub> − E<sub>F</sub>)/e</small></div>
+    <div><span class="s">\(A^{*}\)</span><small>hằng số Richardson</small></div>
+    <div><span class="s">\(\Delta E_c,\ \Delta E_v\)</span><small>bậc dải</small></div>
+  </div>
+  <div class="key">
+    <div><span>\(\phi_{B0}=\phi_m-\chi,\qquad V_{bi}=\phi_{B0}-\phi_n\)</span><small>hai rào khác nhau</small></div>
+    <div><span>\(J=A^{*}T^{2}e^{-\phi_{Bn}/V_t}\big[e^{V_a/V_t}-1\big]\)</span><small>phát xạ nhiệt</small></div>
+    <div><span>\(\Delta E_c=e(\chi_n-\chi_P),\qquad \Delta E_c+\Delta E_v=\Delta E_g\)</span><small>quy tắc Anderson</small></div>
+  </div>
+  <dl class="defs"><p>Khái niệm cốt lõi</p><div><dt>Công thoát</dt><dd>năng lượng đưa electron từ mức Fermi ra mức chân không: \(e\phi=E_{vac}-E_F\).</dd></div><div><dt>Ái lực điện tử</dt><dd>năng lượng đưa electron từ đáy dải dẫn ra chân không: \(e\chi=E_{vac}-E_c\). Không phụ thuộc pha tạp.</dd></div><div><dt>Rào Schottky</dt><dd>rào \(\phi_{B0}\) mà electron phía kim loại nhìn thấy; gần như không đổi theo điện áp.</dd></div><div><dt>Phát xạ nhiệt</dt><dd>electron đủ năng lượng nhiệt nhảy qua đỉnh rào; là cơ chế dòng của điốt Schottky.</dd></div><div><dt>Tiếp xúc Ohm</dt><dd>dẫn hai chiều, điện trở rất nhỏ, I–V gần tuyến tính.</dd></div><div><dt>Chuyển tiếp dị thể</dt><dd>ghép hai bán dẫn khác vật liệu; vùng cấm khác nhau tạo bậc \(\Delta E_c,\Delta E_v\).</dd></div><div><dt>2-DEG</dt><dd>lớp electron bị nhốt theo một phương trong giếng ở mặt tiếp giáp, chạy tự do theo hai phương còn lại.</dd></div></dl>
+
+  <h2>Rào Schottky hình thành</h2>
+  <div class="flow"><span>\(e\phi_m=E_{vac}-E_F\)</span><span>\(e\chi=E_{vac}-E_c\)</span><span>\(\phi_s=\chi+\phi_n\)</span><i>·</i><span>\(\phi_n=V_t\ln(N_c/N_d)\)</span></div>
+  <figure data-fig="ms"></figure>
+  <div class="eq must"><p class="cap"><span>Rào Schottky lý tưởng và rào nội tại (loại n)</span></p>$$\phi_{B0}=\phi_m-\chi,\qquad V_{bi}=\phi_{B0}-\phi_n,\qquad \phi_n=V_t\ln\frac{N_c}{N_d}$$</div>
+  <table class="stack">
+    <thead><tr><th></th><th>\(\phi_{B0}\)</th><th>\(V_{bi}\)</th></tr></thead>
+    <tbody>
+      <tr><td>Ai nhìn thấy</td><td>electron phía kim loại</td><td>electron phía bán dẫn</td></tr>
+      <tr><td>Theo pha tạp</td><td>không đổi</td><td>đổi nhẹ, qua \(\phi_n\)</td></tr>
+      <tr><td>Theo điện áp</td><td>gần như không đổi</td><td>thành \(V_{bi}\pm V\)</td></tr>
+    </tbody>
+  </table>
+  <figure data-fig="msbias"></figure>
+
+  <h2>Tĩnh điện: như p⁺n</h2>
+  <div class="eq must"><p class="cap"><span>Vùng nghèo, trường cực đại, điện dung</span></p>$$W=\sqrt{\frac{2\varepsilon_s(V_{bi}+V_R)}{eN_d}},\qquad |\mathcal E_{max}|=\frac{eN_dW}{\varepsilon_s},\qquad \Big(\frac1{C'}\Big)^{2}=\frac{2(V_{bi}+V_R)}{e\varepsilon_sN_d}$$</div>
+  <div class="flow"><span>đo C–V</span><i>→</i><span>\(V_{bi}\) và \(N_d\)</span><i>→</i><span>\(\phi_n\)</span><i>→</i><span>rào thực \(\phi_{Bn}=V_{bi}+\phi_n\)</span></div>
+  <details class="ex"><summary>Ví dụ 10.1 <span>W trên n-Si, N<sub>d</sub> = 10¹⁶, φ<sub>m</sub> = 4.55 V</span></summary><div class="body">
+    $$\phi_{B0}=4.55-4.01=0.54,\quad \phi_n=0.0259\ln\frac{2.8\times10^{19}}{10^{16}}=0.206,\quad V_{bi}=\boxed{0.334\ \text{V}}$$
+    $$W=\sqrt{\frac{2(1.035\times10^{-12})(0.334)}{(1.6\times10^{-19})(10^{16})}}=\boxed{0.208\ \mu\text{m}},\qquad |\mathcal E_{max}|=\boxed{3.21\times10^{4}\ \text{V/cm}}$$
+  </div></details>
+  <details class="ex"><summary>Ví dụ 10.2 <span>W–Si đo được: giao điểm 0.40 V, độ dốc 4.4×10¹³</span></summary><div class="body">
+    $$N_d=\frac{2}{e\varepsilon_s(4.4\times10^{13})}=2.7\times10^{17},\quad \phi_n=0.12\ \text{V},\quad \phi_{Bn}=0.40+0.12=\boxed{0.52\ \text{V}}$$
+  </div></details>
+  <div class="demo" id="d-sk"><header><span class="ic"></span><b>Chọn kim loại, xem rào</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Mô hình lý tưởng (chưa kể ghim mức Fermi). Thử Al với Si pha loãng rồi pha đậm, và kéo điện áp qua hai phía.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="skM">Kim loại</label><select id="skM"></select></div>
+      <div class="ctrl"><label>Bán dẫn loại n</label><div class="seg" id="skS"><button data-v="Si" class="on">Si</button><button data-v="GaAs">GaAs</button><button data-v="Ge">Ge</button></div></div>
+      <div class="ctrl"><label for="skN">N<sub>d</sub> <output id="skNo"></output></label><input type="range" id="skN" min="14" max="18" step="0.05" value="16"></div>
+      <div class="ctrl"><label for="skV">Điện áp <output id="skVo"></output></label><input type="range" id="skV" min="-0.6" max="5" step="0.02" value="0"></div>
+    </div>
+    <svg class="plot tall" id="skP"></svg>
+    <div class="out" id="skOut"></div>
+    <div class="msg" id="skMsg"></div>
+  </div></div>
+
+  <h2>Rào thật khác rào lý tưởng</h2>
+  <h3>Hạ rào do lực ảnh (hiệu ứng Schottky)</h3>
+  <figure data-fig="image"></figure>
+  <div class="eq extra"><p class="cap"><span>Vị trí đỉnh và độ hạ rào</span></p>$$x_m=\sqrt{\frac{e}{16\pi\varepsilon_s\mathcal E}},\qquad \Delta\phi=\sqrt{\frac{e\mathcal E}{4\pi\varepsilon_s}},\qquad \phi_{Bn}=\phi_{B0}-\Delta\phi$$</div>
+  <details class="ex"><summary>Ví dụ 10.3 <span>tiếp ví dụ 10.1, 𝓔 = 3.21×10⁴ V/cm</span></summary><div class="body">
+    $$\Delta\phi=\sqrt{\frac{(1.6\times10^{-19})(3.21\times10^{4})}{4\pi(1.035\times10^{-12})}}=\boxed{0.020\ \text{V}},\qquad x_m=\boxed{31\ \text{Å}}$$
+    <p>Nhỏ, nhưng nằm trong hàm mũ: dòng ngược tăng \(e^{0.020/0.0259}\approx2.2\) lần.</p>
+  </div></details>
+  <h3>Trạng thái giao diện: ghim mức Fermi</h3>
+  <figure data-fig="pin"></figure>
+  <div class="grid3">
+    <div><b>\(D_{it}\to\infty\): bị ghim</b>$$\phi_{Bn}=\tfrac1e(E_g-e\phi_0)$$không phụ thuộc kim loại</div>
+    <div><b>\(D_{it}\delta\to0\): lý tưởng</b>$$\phi_{Bn}=\phi_m-\chi$$theo đúng kim loại</div>
+  </div>
+  <div class="eq extra"><p class="cap"><span>Tổng quát (cân bằng điện tích \(Q_m+Q_{ss}+Q_{sc}=0\))</span></p>$$E_g-e\phi_0-e\phi_{Bn}=\frac1{eD_{it}}\sqrt{2e\varepsilon_sN_d(\phi_{Bn}-\phi_n)}-\frac{\varepsilon_i}{eD_{it}\delta}\big[\phi_m-(\chi+\phi_{Bn})\big]$$</div>
+
+  <h2>Dòng Schottky: phát xạ nhiệt</h2>
+  <div class="flow"><span>\(J_{s\to m}\): bán dẫn → kim loại, đổi theo \(V_a\)</span><i>−</i><span>\(J_{m\to s}\): kim loại → bán dẫn, cố định</span></div>
+  <div class="eq must"><p class="cap"><span>Phương trình điốt Schottky</span></p>$$J=J_{sT}\Big[\exp\Big(\frac{V_a}{V_t}\Big)-1\Big],\qquad J_{sT}=A^{*}T^{2}\exp\Big(-\frac{e\phi_{Bn}}{kT}\Big)$$</div>
+  <div class="eq extra"><p class="cap"><span>Hằng số Richardson hiệu dụng</span></p>$$A^{*}=\frac{4\pi em_n^{*}k^{2}}{h^{3}}=120\,\frac{m_n^{*}}{m_0}\ \text{A/(K}^{2}\text{cm}^{2})$$</div>
+
+  <h3>Schottky so với pn</h3>
+  <table class="stack">
+    <thead><tr><th></th><th>Schottky</th><th>pn</th></tr></thead>
+    <tbody>
+      <tr><td>Hạt mang dòng</td><td>đa số</td><td>thiểu số</td></tr>
+      <tr><td>Cơ chế</td><td>phát xạ nhiệt qua rào</td><td>khuếch tán</td></tr>
+      <tr><td>Dòng bão hòa</td><td>lớn, ~10⁻⁵ A/cm²</td><td>rất nhỏ, ~10⁻¹¹ A/cm²</td></tr>
+      <tr><td>Điện áp mở</td><td>~0.3 V</td><td>~0.7 V</td></tr>
+      <tr><td>Tích trữ thiểu số</td><td>không</td><td>có</td></tr>
+      <tr><td>Đóng ngắt</td><td>cỡ ps</td><td>cỡ ns</td></tr>
+    </tbody>
+  </table>
+  <div class="demo" id="d-sp"><header><span class="ic"></span><b>Đua mở điốt: Schottky và pn</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">Cùng một mật độ dòng, điốt nào cần ít điện áp hơn? \(A^{*}=114\), điốt pn có \(J_s=3.66\times10^{-11}\) A/cm² ở 300 K.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="spB">φ<sub>Bn</sub> <output id="spBo"></output></label><input type="range" id="spB" min="0.45" max="0.95" step="0.01" value="0.67"></div>
+      <div class="ctrl"><label for="spT">T <output id="spTo"></output></label><input type="range" id="spT" min="250" max="400" step="5" value="300"></div>
+      <div class="ctrl"><label for="spJ">J cần đạt <output id="spJo"></output></label><input type="range" id="spJ" min="1" max="30" step="1" value="10"></div>
+    </div>
+    <svg class="plot" id="spP"></svg>
+    <div class="out" id="spOut"></div>
+  </div></div>
+  <details class="ex"><summary>Ví dụ 10.4 <span>điện áp thuận tại J = 10 A/cm²</span></summary><div class="body">
+    $$V_a=V_t\ln\frac{J}{J_s}:\quad \text{Schottky }0.0259\ln\frac{10}{5.98\times10^{-5}}=\boxed{0.312\ \text{V}},\qquad \text{pn }0.0259\ln\frac{10}{3.66\times10^{-11}}=\boxed{0.682\ \text{V}}$$
+  </div></details>
+
+  <h2>Tiếp xúc Ohm</h2>
+  <figure data-fig="ohm"></figure>
+  <div class="eq must"><p class="cap"><span>Điều kiện lý tưởng</span></p>$$\text{loại n: }\ \phi_m\lt\phi_s\ \Rightarrow\ \text{Ohm},\quad \phi_m\gt\phi_s\ \Rightarrow\ \text{chỉnh lưu};\qquad \text{loại p: ngược lại}$$</div>
+  <div class="flow"><span>bị ghim ⇒ khó có rào thấp</span><i>→</i><span>pha tạp n⁺ ở mặt</span><i>→</i><span>\(W\propto1/\sqrt{N_d}\) còn vài nm</span><i>→</i><span>xuyên hầm</span></div>
+  <div class="eq extra"><p class="cap"><span>Dòng xuyên hầm</span></p>$$J_t\propto\exp\Big(-\frac{e\phi_{Bn}}{E_{oo}}\Big),\qquad E_{oo}=\frac{e\hbar}{2}\sqrt{\frac{N_d}{\varepsilon_sm_n^{*}}}$$</div>
+  <div class="eq extra"><p class="cap"><span>Điện trở tiếp xúc riêng</span></p>$$\begin{gathered}R_c=\Big(\frac{\partial J}{\partial V}\Big)^{-1}_{V=0}=\frac{(kT/e)\,e^{e\phi_{Bn}/kT}}{A^{*}T^{2}}\ \text{(pha loãng)}\\[4pt] R_c\propto\exp\Big(\frac{2\sqrt{\varepsilon_sm_n^{*}}}{\hbar}\,\frac{\phi_{Bn}}{\sqrt{N_d}}\Big)\ \text{(pha đậm)}\end{gathered}$$</div>
+  <div class="demo" id="d-rc"><header><span class="ic"></span><b>Pha đậm bao nhiêu thì thành Ohm?</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">n-Si, 300 K. Nối hai giới hạn trên bằng \(E_0=E_{oo}\coth(E_{oo}/kT)\) (mô hình Padovani – Stratton giản lược): đúng xu thế, không dùng để lấy số chính xác.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="rcB">φ<sub>Bn</sub> <output id="rcBo"></output></label><input type="range" id="rcB" min="0.3" max="0.9" step="0.01" value="0.6"></div>
+      <div class="ctrl"><label for="rcN">N<sub>d</sub> <output id="rcNo"></output></label><input type="range" id="rcN" min="16" max="20.7" step="0.05" value="18"></div>
+    </div>
+    <svg class="plot" id="rcP"></svg>
+    <div class="out" id="rcOut"></div>
+  </div></div>
+
+  <h2>Chuyển tiếp dị thể</h2>
+  <figure data-fig="align"></figure>
+  <div class="flow"><span>chữ HOA (N, P) = vùng cấm rộng</span><span>nN, pP: cùng loại (isotype)</span><span>nP, Np: khác loại (anisotype)</span><span>lệch mạng ≲ 0.1% để tránh dislocation</span></div>
+  <div class="eq must"><p class="cap"><span>Quy tắc Anderson (ái lực điện tử)</span></p>$$\Delta E_c=e(\chi_n-\chi_P),\qquad \Delta E_c+\Delta E_v=E_{gP}-E_{gn}=\Delta E_g$$</div>
+  <div class="demo" id="d-het"><header><span class="ic"></span><b>Ghép hai bán dẫn bất kỳ</b><span class="live">Tương tác</span></header><div class="in">
+    <p class="hint">“Trước”: thẳng hàng theo mức chân không. “Sau”: trái pha n, phải pha p, cùng 10¹⁶ cm⁻³, mức Fermi phẳng.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="heA">Bên trái (n)</label><select id="heA"></select></div>
+      <div class="ctrl"><label for="heB">Bên phải (p)</label><select id="heB"></select></div>
+      <div class="ctrl"><label>Xem</label><div class="seg" id="heS"><button data-v="0" class="on">Trước tiếp xúc</button><button data-v="1">Sau tiếp xúc</button></div></div>
+    </div>
+    <svg class="plot tall" id="heP"></svg>
+    <div class="out" id="heOut"></div>
+    <div class="msg" id="heMsg"></div>
+  </div></div>
+  <div class="eq extra"><p class="cap"><span>Tĩnh điện nP (\(\varepsilon_n\mathcal E_n=\varepsilon_P\mathcal E_P\) tại x = 0)</span></p>$$\begin{gathered}V_{bi}=\phi_{sP}-\phi_{sn},\qquad eV_{bi}=\Delta E_v+kT\ln\Big(\frac{p_{po}}{p_{no}}\frac{N_{vn}}{N_{vP}}\Big)\\[4pt] N_{dn}x_n=N_{aP}x_P,\qquad x_n=\sqrt{\frac{2\varepsilon_n\varepsilon_PN_{aP}V_{bi}}{eN_{dn}(\varepsilon_nN_{dn}+\varepsilon_PN_{aP})}}\end{gathered}$$</div>
+  <details class="ex"><summary>Ví dụ 10.5 <span>n-Ge / P-GaAs, pha tạp 10¹⁶ mỗi bên</span></summary><div class="body">
+    $$\Delta E_c=4.13-4.07=\boxed{0.06\ \text{eV}},\qquad \Delta E_v=(1.43-0.67)-0.06=\boxed{0.70\ \text{eV}}$$
+    $$p_{no}=\frac{(2.4\times10^{13})^{2}}{10^{16}}=5.76\times10^{10},\quad eV_{bi}=0.70+0.0259\ln\frac{(10^{16})(6\times10^{18})}{(5.76\times10^{10})(7\times10^{18})}\Rightarrow V_{bi}\approx\boxed{1.0\ \text{V}}$$
+    <p>\(\Delta E_c\ne\Delta E_v\) nên rào cho electron và lỗ trống khác nhau: một loại hạt sẽ chiếm ưu thế trong dòng.</p>
+  </div></details>
+
+  <h2>Khí electron hai chiều và HEMT</h2>
+  <figure data-fig="twodeg"></figure>
+  <div class="flow"><span>N-AlGaAs cấp electron</span><i>→</i><span>rơi vào giếng ở GaAs không pha</span><i>→</i><span>xa ion donor</span><i>→</i><span>ít tán xạ tạp, \(\mu\) rất cao</span></div>
+  <div class="eq extra"><p class="cap"><span>Giếng tam giác và dòng qua dị thể</span></p>$$V(z)=e\mathcal Ez\ (z\gt0),\quad V=\infty\ (z\lt0);\qquad J=A^{*}T^{2}e^{-E_w/kT}$$</div>
+  <figure data-fig="hemt"></figure>
+
+  <h2>Vì sao?</h2>
+  <div class="whys"><details class="ex"><summary>Vì sao Schottky mở sớm hơn điốt pn?</summary><div class="body"><p>\(J_{sT}\) lớn hơn \(J_s\) khoảng 5 – 7 bậc, mà \(V_a=V_t\ln(J/J_s)\): mỗi bậc bớt được 60 mV, tổng cộng khoảng 0.3 – 0.4 V.</p></div></details><details class="ex"><summary>Vì sao Schottky đóng ngắt nhanh?</summary><div class="body"><p>Dòng là hạt đa số, không có hạt thiểu số tích trữ phải chờ tái hợp hay rút ra, nên không có thời gian phục hồi ngược.</p></div></details><details class="ex"><summary>Vì sao dòng ngược Schottky vẫn tăng theo điện áp?</summary><div class="body"><p>\(V_R\) tăng thì \(\mathcal E\) tăng, lực ảnh hạ rào thêm \(\Delta\phi\propto\sqrt{\mathcal E}\), và rào nằm trong hàm mũ.</p></div></details><details class="ex"><summary>Vì sao n⁺ biến tiếp xúc Schottky thành Ohm?</summary><div class="body"><p>Rào vẫn cao nhưng chỉ còn dày vài nm. Electron xuyên hầm theo cả hai chiều nên không còn chỉnh lưu.</p></div></details><details class="ex"><summary>Vì sao 2-DEG có độ linh động cao như vậy?</summary><div class="body"><p>Electron và ion donor sinh ra nó nằm ở hai lớp khác nhau, nên tán xạ tạp chất ion hóa gần như mất. Chèn thêm lớp đệm không pha còn tốt hơn.</p></div></details></div>
+  <div class="quiz" data-q="ch10"></div>
+  <div class="endbox" data-end="ch10"></div>
+</section>
+
+<!-- ============================== FORMULAS ============================== -->
+<section class="page wide" id="p-cong-thuc">
+  <div class="crumb">Ôn tập</div>
+  <h1>Bảng công thức</h1>
+  <p class="lede"><b>Phải nhớ</b> — dùng trong hầu hết bài tập. <b>Nhớ thêm</b> — bài nâng cao, chứng minh, tra cứu.</p>
+  <div class="fbar">
+    <div class="row">
+      <input type="text" id="fq" placeholder="Lọc theo tên hoặc ghi chú…" aria-label="Lọc công thức">
+      <div class="seg" id="fLv"><button data-v="all" class="on">Tất cả</button><button data-v="1">Phải nhớ</button><button data-v="0">Nhớ thêm</button></div>
+      <button class="btn" id="fHide" aria-pressed="false">Che để tự kiểm tra</button>
+      <span class="cnt" id="fCnt"></span>
+    </div>
+    <div class="row seg" id="fCh"></div>
+  </div>
+  <div id="fList"></div>
+</section>
+
+<!-- ============================== CONSTANTS ============================== -->
+<section class="page" id="p-hang-so">
+  <div class="crumb">Tra cứu</div>
+  <h1>Hằng số & số liệu</h1>
+  <p class="lede">300 K · theo bài giảng và Neamen. Đề cho số khác → dùng số của đề.</p>
+  <h2>Hằng số vật lý</h2>
+  <table class="stack" id="tConst"><thead><tr><th>Đại lượng</th><th>Ký hiệu</th><th>Giá trị</th></tr></thead><tbody></tbody></table>
+  <h2>Si · GaAs · Ge</h2>
+  <div class="scroll"><table id="tMat"><thead><tr><th></th><th>Si</th><th>GaAs</th><th>Ge</th></tr></thead><tbody></tbody></table></div>
+  <h2>Mẹo tính nhanh</h2>
+  <div class="key">
+    <div><span>\(kT=0.0259\,(T/300)\ \text{eV}\)</span><small>và \(N\propto T^{3/2}\)</small></div>
+    <div><span>\(kT\ln10=0.0596\ \text{eV}\)</span><small>1 bậc nồng độ ≈ 60 meV</small></div>
+    <div><span>\(E(\text{eV})\approx1.24/\lambda(\mu\text{m})\)</span><small>photon</small></div>
+    <div><span>\(N_{\text{nguyên tử}}\sim5\times10^{22}\ \text{cm}^{-3}\)</span><small>pha tạp 10¹⁵–10¹⁸</small></div>
+    <div><span>\(v_{th}\sim v_{sat}\sim10^{7}\ \text{cm/s}\)</span><small>τ ~ ns–μs · τ<sub>d</sub> ~ ps</small></div>
+    <div><span>\(1\ \text{T}=10^{-4}\ \text{Wb/cm}^{2},\ 1\ \text{Å}=10^{-8}\ \text{cm}\)</span><small>đơn vị</small></div>
+  </div>
+</section>
+
+<div class="pager" id="pager"></div>
+</main>
+<aside class="toc" id="toc" aria-label="Trên trang này"></aside>
+</div>
+<footer class="foot">Học Bán Dẫn — ôn tập môn Nhập môn vật lý bán dẫn và linh kiện · tổng hợp từ bài giảng và giáo trình Neamen.</footer>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="figs.js"></script>
+<script src="demos-linhkien.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
